@@ -1,793 +1,790 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohand Abdelaaty — Financial & Revenue Analyst</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohand Abdelaaty, revenue and financial analyst</title>
+<meta name="claude:search" content="Portfolio of a healthcare revenue and financial analyst with five tabbed interactive dashboards: revenue performance against target, growth drivers and profitability, a monthly budget vs actual MIS pack with rolling forecast, revenue cycle leakage, and linked financial statements. Visitors pick a case study, filter by department, switch views and months, and the charts update. Clean modern layout with white cards on light grey and a blue accent, like a Power BI report.">
+<meta name="description" content="Mohand Abdelaaty: revenue and financial analyst in healthcare. FP&A, revenue analytics, variance analysis and Power BI dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
---bg:#f8f9fb;--surface:#fff;--surface2:#f1f3f8;--surface3:#e8ecf4;
---ink:#0f172a;--ink2:#475569;--ink3:#94a3b8;
---blue:#2563eb;--blue-soft:#eff4ff;--cyan:#0891b2;--green:#059669;--green-soft:#ecfdf5;
---red:#dc2626;--red-soft:#fef2f2;--amber:#d97706;--amber-soft:#fffbeb;
---violet:#7c3aed;--violet-soft:#f5f3ff;--pink:#db2777;--pink-soft:#fdf2f8;
---border:#e2e8f0;--border2:#cbd5e1;
---shadow-sm:0 1px 3px rgba(15,23,42,.04);
---shadow:0 4px 24px rgba(15,23,42,.06);
---shadow-lg:0 20px 60px rgba(15,23,42,.08);
---radius:16px;--radius-sm:10px;--radius-xs:8px;
-}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
-.mono{font-family:'JetBrains Mono',monospace}
-
-/* NAV */
-nav{position:fixed;top:0;width:100%;z-index:200;background:rgba(248,249,251,.85);backdrop-filter:blur(20px) saturate(1.3);border-bottom:1px solid var(--border);padding:.7rem 0}
-.nav-c{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-weight:800;font-size:1.05rem;letter-spacing:-.03em}.nav-logo span{color:var(--blue)}
-.nav-mid{display:flex;gap:2rem;list-style:none}
-.nav-mid a{color:var(--ink3);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .2s}.nav-mid a:hover{color:var(--blue)}
-.nav-cta{padding:.45rem 1.2rem;background:var(--ink);color:#fff;border:none;border-radius:50px;font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .25s}
-.nav-cta:hover{background:var(--blue);transform:translateY(-1px)}
-
-/* HERO */
-.hero{padding:9rem 2rem 5rem;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-200px;right:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,.05),transparent 70%);pointer-events:none}
-.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(8,145,178,.04),transparent 70%);pointer-events:none}
-.hero-c{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.hero-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .85rem;background:var(--green-soft);border:1px solid rgba(5,150,105,.15);border-radius:50px;font-size:.7rem;font-weight:600;color:var(--green);margin-bottom:1.2rem}
-.hero-badge .pulse{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.hero h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;letter-spacing:-.035em;margin-bottom:.8rem}
-.hero h1 .light{font-weight:300;color:var(--ink2)}
-.hero-p{color:var(--ink2);font-size:.95rem;margin-bottom:1.8rem;max-width:480px}
-.hero-btns{display:flex;gap:.7rem;flex-wrap:wrap}
-.btn{padding:.65rem 1.5rem;border-radius:50px;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;border:none;transition:all .25s}
-.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:var(--blue);transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,99,235,.18)}
-.btn-out{background:transparent;border:1.5px solid var(--border);color:var(--ink)}.btn-out:hover{border-color:var(--blue);color:var(--blue)}
-
-.hero-dash{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1.5rem;box-shadow:var(--shadow-lg)}
-.hero-dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
-.hero-dash-title{font-size:.78rem;font-weight:600;color:var(--ink2)}
-.hero-dash-pill{font-size:.6rem;padding:.15rem .5rem;background:var(--green-soft);color:var(--green);border-radius:50px;font-weight:600}
-.hero-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.h-kpi{padding:.8rem;background:var(--surface2);border-radius:var(--radius-xs)}
-.h-kpi-l{font-size:.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-bottom:.15rem}
-.h-kpi-v{font-size:1.3rem;font-weight:700}
-.h-kpi-c{font-size:.65rem;color:var(--green);font-weight:500;margin-top:.1rem}
-.h-kpi-c.neg{color:var(--red)}
-
-/* SECTIONS */
-section{padding:5rem 2rem}
-.max-w{max-width:1200px;margin:0 auto}
-.stag{font-size:.65rem;text-transform:uppercase;letter-spacing:2.5px;color:var(--blue);font-weight:700;margin-bottom:.5rem}
-.stitle{font-size:1.8rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.3rem}
-.sdesc{color:var(--ink2);font-size:.9rem;margin-bottom:2.5rem;max-width:560px}
-
-/* TABS */
-.tabs-wrap{overflow-x:auto;margin-bottom:1.5rem;padding-bottom:.5rem}
-.tabs{display:flex;gap:.5rem;min-width:max-content}
-.tab{padding:.5rem 1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:50px;font-family:inherit;font-size:.76rem;font-weight:600;color:var(--ink3);cursor:pointer;transition:all .2s;white-space:nowrap}
-.tab:hover{color:var(--ink);border-color:var(--border2)}
-.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tab .num{font-family:'JetBrains Mono',monospace;font-size:.62rem;opacity:.6;margin-right:.2rem}
-
-.dash-panel{display:none}
-.dash-panel.active{display:block;animation:fadeIn .4s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-/* CARDS */
-.d-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:1.2rem}
-.d-card-head{padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.5rem}
-.d-card-t{font-size:.85rem;font-weight:600}
-.d-card-badge{font-size:.6rem;padding:.15rem .5rem;border-radius:50px;font-weight:600}
-.d-card-body{padding:1.3rem}
-
-/* INSIGHT BOX */
-.insight{background:linear-gradient(135deg,var(--amber-soft),#fff5e0);border:1px solid rgba(217,119,6,.2);border-left:3px solid var(--amber);padding:.8rem 1rem;border-radius:var(--radius-xs);margin-top:1rem;display:flex;gap:.7rem;align-items:flex-start}
-.insight-ic{font-size:1rem;flex-shrink:0;margin-top:.05rem}
-.insight-tx{font-size:.78rem;color:var(--ink2);line-height:1.55}
-.insight-tx strong{color:var(--ink);font-weight:600}
-
-.insight.pos{background:linear-gradient(135deg,var(--green-soft),#f0fdf4);border-color:rgba(5,150,105,.2);border-left-color:var(--green)}
-.insight.neg{background:linear-gradient(135deg,var(--red-soft),#fff1f2);border-color:rgba(220,38,38,.2);border-left-color:var(--red)}
-.insight.info{background:linear-gradient(135deg,var(--blue-soft),#f0f7ff);border-color:rgba(37,99,235,.2);border-left-color:var(--blue)}
-
-/* KPIS */
-.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.2rem}
-.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xs);padding:1rem;position:relative;overflow:hidden}
-.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
-.kpi.blue::after{background:var(--blue)}.kpi.green::after{background:var(--green)}.kpi.amber::after{background:var(--amber)}.kpi.violet::after{background:var(--violet)}.kpi.red::after{background:var(--red)}.kpi.cyan::after{background:var(--cyan)}.kpi.pink::after{background:var(--pink)}
-.kpi-l{font-size:.58rem;text-transform:uppercase;letter-spacing:.8px;color:var(--ink3);font-weight:600;margin-bottom:.2rem}
-.kpi-v{font-size:1.3rem;font-weight:700}
-.kpi-ch{font-size:.65rem;font-weight:500;margin-top:.15rem;display:inline-flex;align-items:center;gap:.2rem;padding:.1rem .4rem;border-radius:50px}
-.kpi-ch.up{color:var(--green);background:var(--green-soft)}.kpi-ch.dn{color:var(--red);background:var(--red-soft)}.kpi-ch.nt{color:var(--ink3);background:var(--surface2)}
-
-.chart-wrap{position:relative;height:280px}
-.chart-wrap.tall{height:340px}
-.chart-wrap canvas{width:100%!important;height:100%!important}
-
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
-.grid-3{display:grid;grid-template-columns:2fr 1fr;gap:1.2rem}
-.grid-1-2{display:grid;grid-template-columns:1fr 2fr;gap:1.2rem}
-
-/* TABLE */
-.dtable{width:100%;border-collapse:collapse;font-size:.78rem}
-.dtable th{text-align:left;padding:.55rem .7rem;color:var(--ink3);font-weight:600;font-size:.62rem;text-transform:uppercase;letter-spacing:.7px;border-bottom:2px solid var(--border)}
-.dtable td{padding:.5rem .7rem;border-bottom:1px solid var(--surface2)}
-.dtable tbody tr:hover{background:var(--blue-soft)}
-.dtable .bold{font-weight:600;color:var(--ink)}
-.dtable .right{text-align:right}
-.dtable .total-row{background:var(--surface2);font-weight:700}
-.dtable .total-row td{border-top:2px solid var(--border2);border-bottom:none;color:var(--ink)}
-.dtable .sub{padding-left:1.5rem;color:var(--ink2)}
-.pill{display:inline-block;padding:.12rem .45rem;border-radius:50px;font-size:.62rem;font-weight:600}
-.pill-g{color:var(--green);background:var(--green-soft)}.pill-r{color:var(--red);background:var(--red-soft)}.pill-a{color:var(--amber);background:var(--amber-soft)}.pill-b{color:var(--blue);background:var(--blue-soft)}
-
-/* SKILLS */
-.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
-.sk{padding:1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);transition:border-color .2s}
-.sk:hover{border-color:var(--blue)}
-.sk h4{font-size:.85rem;font-weight:600;margin-bottom:.15rem}
-.sk p{font-size:.72rem;color:var(--ink3)}
-.sk-bar{height:3px;background:var(--surface2);border-radius:2px;margin-top:.6rem;overflow:hidden}
-.sk-fill{height:100%;border-radius:2px}
-
-/* TIMELINE */
-.tl{max-width:680px;position:relative}
-.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1.5px;background:linear-gradient(180deg,var(--blue),var(--violet))}
-.tl-i{padding-left:30px;margin-bottom:2.2rem;position:relative}
-.tl-dot{position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;border:2.5px solid var(--blue);background:var(--bg)}
-.tl-d{font-size:.68rem;color:var(--blue);font-weight:600;margin-bottom:.15rem}
-.tl-r{font-size:1rem;font-weight:700;margin-bottom:.08rem}
-.tl-co{font-size:.82rem;color:var(--cyan);margin-bottom:.35rem}
-.tl-tx{font-size:.8rem;color:var(--ink3);line-height:1.65}
-.tl-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
-.tl-tag{font-size:.58rem;padding:.12rem .4rem;background:var(--blue-soft);color:var(--blue);border-radius:4px;font-weight:600}
-
-/* CERTS */
-.cert-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
-.cert{padding:1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.cert .ic{font-size:1.4rem;margin-bottom:.5rem}
-.cert h4{font-size:.85rem;font-weight:600;margin-bottom:.15rem}
-.cert p{font-size:.72rem;color:var(--ink3)}
-
-/* CONTACT */
-.cta-box{text-align:center;max-width:520px;margin:0 auto}
-.c-links{display:flex;justify-content:center;gap:.8rem;margin-top:1.3rem;flex-wrap:wrap}
-.c-l{display:flex;align-items:center;gap:.35rem;padding:.55rem 1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:50px;color:var(--ink);text-decoration:none;font-size:.8rem;font-weight:500;transition:all .2s}
-.c-l:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
-.c-l svg{width:15px;height:15px}
-
-footer{text-align:center;padding:1.5rem;font-size:.68rem;color:var(--ink3);border-top:1px solid var(--border)}
-
-.reveal{opacity:0;transform:translateY(25px);transition:all .6s ease}.reveal.on{opacity:1;transform:translateY(0)}
-
-@media(max-width:900px){
-  .hero-c{grid-template-columns:1fr}.hero-dash{display:none}
-  .nav-mid{display:none}
-  .grid-2,.grid-3,.grid-1-2{grid-template-columns:1fr}
-  .kpi-strip{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:500px){
-  .kpi-strip{grid-template-columns:1fr}
-  .tab{font-size:.7rem;padding:.4rem .8rem}
-}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0e1014);--card:light-dark(#fff,#171a20);--soft:light-dark(#f7f8fa,#1d2129);--ink:light-dark(#0f172a,#e9ebf0);--mute:light-dark(#5b6474,#9aa3b2);--line:light-dark(#e5e7eb,#272c35);--acc:light-dark(#1e5bd8,#6b97ff);--accs:light-dark(#eaf0fd,#1a2440);--pos:light-dark(#0f7b55,#3fc48f);--neg:light-dark(#c93b3b,#f07575);--py:light-dark(#b9c0cc,#4b5363);--sh2:0 1px 2px rgba(15,23,42,.04),0 8px 28px rgba(15,23,42,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:700}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:17px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn:hover{filter:brightness(.97)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{font-size:12.5px;font-weight:600;color:var(--mute);background:var(--soft)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mute{color:var(--mute)}.note{font-size:13px;color:var(--mute)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<nav>
-<div class="nav-c">
-  <div class="nav-logo">Mohand<span>.</span></div>
-  <ul class="nav-mid">
-    <li><a href="#dashboards">Dashboards</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#exp">Experience</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Let's Talk</button>
-</div>
-</nav>
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;font-style:normal;font-size:14px;font-weight:800}
+.top nav{display:flex;gap:22px;font-size:15px;font-weight:500;color:var(--mute)}.top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{color:var(--ink)}
+@media(max-width:760px){.top nav{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><i>MA</i>Mohand Abdelaaty</a>
+  <nav aria-label="Sections"><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <a class="btn pri" href="#contact">Contact me</a>
+</div></header>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-c">
+<style>
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--acc);background:var(--accs);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.hero h1{font-size:clamp(40px,5.6vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.hero h1 span{display:block;color:var(--mute);font-weight:700;font-size:.55em;letter-spacing:-.02em;margin-top:14px;line-height:1.2}
+.lede{font-size:18px;color:var(--mute);margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.stats div{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.stats b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}.stats span{font-size:13px;color:var(--mute)}
+.mini{padding:24px}
+.mini .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.mini .hd small{font-size:13px;color:var(--mute)}
+.mini .big{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.chip.pos{background:color-mix(in srgb,var(--pos) 12%,transparent)}.chip.neg{background:color-mix(in srgb,var(--neg) 12%,transparent)}
+#spark{display:block;width:100%;height:120px;margin:14px 0 18px}
+.mrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:12px;align-items:center;font-size:13.5px;padding:7px 0}
+.mrow .tr{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.mrow .tr i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.mrow .n{text-align:right;font-weight:600}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats div:last-child{grid-column:1/-1}}
+</style>
+<section class="hero"><div class="wrap">
   <div>
-    <div class="hero-badge"><span class="pulse"></span>Financial Analytics & FP&A</div>
-    <h1>Financial & Revenue Analyst<br><span class="light">who turns data into decisions</span></h1>
-    <p class="hero-p">Numbers tell a story — I make sure it's the right one. I help businesses uncover growth drivers, build robust financial models, and deliver dashboards that drive executive action.</p>
-    <div class="hero-btns">
-      <a href="#dashboards" class="btn btn-dark">Explore Dashboards ↓</a>
-      <a href="mailto:mohand.abdelaaty@outlook.com" class="btn btn-out">Get in Touch</a>
+    <span class="pill"><b></b>Healthcare revenue and FP&amp;A</span>
+    <h1>Mohand Abdelaaty<span>Revenue and financial analyst</span></h1>
+    <p class="lede">I turn hospital billing and finance data into the numbers management acts on: revenue against target, what drives growth, where margin is made, and where revenue leaks before it is collected.</p>
+    <div class="ctas"><a class="btn pri" href="#work">View case studies</a><a class="btn" href="#contact">Get in touch</a></div>
+    <div class="stats">
+      <div><b>3 years</b><span>in finance and accounting</span></div>
+      <div><b>Power BI</b><span>DAX, data modelling</span></div>
+      <div><b>1st place</b><span>IMA Case Competition 2024</span></div>
     </div>
   </div>
-  <div class="hero-dash">
-    <div class="hero-dash-head">
-      <span class="hero-dash-title">Financial Snapshot — YTD</span>
-      <span class="hero-dash-pill">● Live</span>
-    </div>
-    <div class="hero-kpis">
-      <div class="h-kpi"><div class="h-kpi-l">Revenue YTD</div><div class="h-kpi-v mono">$48.2M</div><div class="h-kpi-c">▲ 12.4% YoY</div></div>
-      <div class="h-kpi"><div class="h-kpi-l">Gross Margin</div><div class="h-kpi-v mono">42.8%</div><div class="h-kpi-c">▲ 1.8pp</div></div>
-      <div class="h-kpi"><div class="h-kpi-l">EBITDA Margin</div><div class="h-kpi-v mono">23.5%</div><div class="h-kpi-c">▲ 2.1pp</div></div>
-      <div class="h-kpi"><div class="h-kpi-l">FCF</div><div class="h-kpi-v mono">$8.4M</div><div class="h-kpi-c neg">▼ 3.2%</div></div>
-    </div>
+  <div class="card mini" aria-label="Sample revenue dashboard preview">
+    <div class="hd"><div><small>Revenue, year to date Nov 2026 (EGP m)</small><div class="big" id="hRev"></div></div><span class="chip pos" id="hAch"></span></div>
+    <svg id="spark" role="img" aria-label="Monthly revenue against target"></svg>
+    <div id="hDept"></div>
+    <p class="note" style="margin:12px 0 0">Sample data for a fictional hospital group, used in every dashboard on this page.</p>
   </div>
-</div>
-</section>
+</div></section>
 
-<!-- DASHBOARDS -->
-<section id="dashboards" style="background:var(--surface2)">
-<div class="max-w">
-  <div class="stag">Portfolio</div>
-  <div class="stitle">Financial Analysis Dashboards</div>
-  <p class="sdesc">A comprehensive suite of dashboards covering the full financial analysis spectrum — from revenue performance to 3-statement modeling, profitability deep-dives, and customer cohort analysis.</p>
-
-  <div class="tabs-wrap">
-    <div class="tabs">
-      <button class="tab active" onclick="showTab(0)"><span class="num">01</span>Revenue Performance</button>
-      <button class="tab" onclick="showTab(1)"><span class="num">02</span>Growth Drivers</button>
-      <button class="tab" onclick="showTab(2)"><span class="num">03</span>Income Statement</button>
-      <button class="tab" onclick="showTab(3)"><span class="num">04</span>3-Statement Model</button>
-      <button class="tab" onclick="showTab(4)"><span class="num">05</span>Working Capital</button>
-      <button class="tab" onclick="showTab(5)"><span class="num">06</span>Profitability</button>
-      <button class="tab" onclick="showTab(6)"><span class="num">07</span>Budget vs Actual</button>
-      <button class="tab" onclick="showTab(7)"><span class="num">08</span>Forecast</button>
-    </div>
-  </div>
-
-  <!-- ════ TAB 0: REVENUE PERFORMANCE ════ -->
-  <div class="dash-panel active" id="panel0">
-    <div class="kpi-strip reveal">
-      <div class="kpi blue"><div class="kpi-l">Revenue YTD</div><div class="kpi-v mono">$48.2M</div><div class="kpi-ch up">▲ 12.4%</div></div>
-      <div class="kpi green"><div class="kpi-l">Avg Monthly</div><div class="kpi-v mono">$5.4M</div><div class="kpi-ch up">▲ 8.1%</div></div>
-      <div class="kpi amber"><div class="kpi-l">Target Hit</div><div class="kpi-v mono">103.2%</div><div class="kpi-ch up">▲ 5.4pp</div></div>
-      <div class="kpi violet"><div class="kpi-l">ARR</div><div class="kpi-v mono">$64.8M</div><div class="kpi-ch up">▲ 15.2%</div></div>
-      <div class="kpi cyan"><div class="kpi-l">New Customers</div><div class="kpi-v mono">1,284</div><div class="kpi-ch up">▲ 22%</div></div>
-    </div>
-
-    <div class="d-card reveal">
-      <div class="d-card-head"><span class="d-card-t">Monthly Revenue vs Target with YoY Comparison</span><span class="d-card-badge" style="background:var(--green-soft);color:var(--green)">Trend</span></div>
-      <div class="d-card-body"><div class="chart-wrap tall"><canvas id="c_rev"></canvas></div>
-        <div class="insight pos">
-          <div class="insight-ic">📈</div>
-          <div class="insight-tx"><strong>Strong outperformance.</strong> Revenue exceeded target in 7 of 9 months YTD with the largest outperformance in September (+6.6%), driven by a 22% increase in new customer acquisition. YoY growth of 12.4% significantly outpaces the prior year's 8.1% trajectory.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid-3 reveal">
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Revenue by Department</span><span class="d-card-badge" style="background:var(--blue-soft);color:var(--blue)">YTD</span></div>
-        <div class="d-card-body">
-          <table class="dtable">
-            <thead><tr><th>Department</th><th class="right">Revenue</th><th class="right">% Mix</th><th class="right">Growth</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td class="bold">Inpatient</td><td class="right mono">$19,280</td><td class="right mono">40.0%</td><td class="right mono">+14.2%</td><td><span class="pill pill-g">Strong</span></td></tr>
-              <tr><td class="bold">Outpatient</td><td class="right mono">$11,568</td><td class="right mono">24.0%</td><td class="right mono">+11.5%</td><td><span class="pill pill-g">Healthy</span></td></tr>
-              <tr><td class="bold">ICU</td><td class="right mono">$7,230</td><td class="right mono">15.0%</td><td class="right mono">+18.4%</td><td><span class="pill pill-g">Strong</span></td></tr>
-              <tr><td class="bold">Cath Lab</td><td class="right mono">$5,784</td><td class="right mono">12.0%</td><td class="right mono">+22.1%</td><td><span class="pill pill-g">Star</span></td></tr>
-              <tr><td class="bold">Pharmacy</td><td class="right mono">$4,338</td><td class="right mono">9.0%</td><td class="right mono">-3.2%</td><td><span class="pill pill-r">Declining</span></td></tr>
-              <tr class="total-row"><td>Total</td><td class="right mono">$48,200</td><td class="right mono">100%</td><td class="right mono">+12.4%</td><td></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Channel Mix</span></div>
-        <div class="d-card-body"><div class="chart-wrap"><canvas id="c_donut"></canvas></div></div>
-      </div>
-    </div>
+<style>
+.sec{padding:clamp(56px,8vw,104px) 0}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.sec-h p{color:var(--mute);font-size:17px;margin:12px 0 0}
+.case[hidden]{display:none}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.ctabs button{font:inherit;font-size:14.5px;font-weight:600;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.ctabs button:hover{color:var(--ink)}
+.ctabs button[aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.case-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,4vw,56px);margin-bottom:22px;align-items:start}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:10px}
+.case-h h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;line-height:1.2}
+.brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.brief div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mute)}
+.brief b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+.dash{padding:clamp(16px,2.4vw,28px)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.bar .ttl{font-weight:700;font-size:16px}.bar .ttl small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:14px;font-weight:600;color:var(--mute);background:none;border:0;border-radius:8px;padding:0 14px;min-height:38px;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+select{font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 36px 0 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--soft);border-radius:12px;padding:14px 16px}
+.tile span{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.tile b{display:block;font-size:clamp(22px,2.3vw,27px);font-weight:800;letter-spacing:-.02em;margin:2px 0}
+.tile small{font-size:12.5px;font-weight:600}
+.g2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+.g2.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
+.panel table th,.panel table td{padding:9px 8px}
+@media(max-width:600px){.panel .stack td{padding:3px 0 3px 8em}}
+.panel .scroll table:not(.stack) td:first-child{position:sticky;left:0;background:var(--card);z-index:1}.panel .scroll table:not(.stack) th:first-child{position:sticky;left:0;background:var(--soft);z-index:1}
+.panel h4{margin:0 0 2px;font-size:14.5px;font-weight:700}.panel .sub{font-size:12.5px;color:var(--mute);margin-bottom:10px}
+svg.ch{display:block;width:100%;height:auto;min-height:260px;flex:1 1 auto;overflow:visible}
+svg.ch text{fill:var(--mute);font:12px 'Plus Jakarta Sans',system-ui,sans-serif}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mute);margin-top:8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg i.ln{height:3px;border-radius:2px;width:14px;vertical-align:3px}
+.insight{display:flex;gap:12px;align-items:flex-start;background:var(--accs);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14.5px}
+.insight svg{flex:none;margin-top:2px}
+.insight p{margin:0;max-width:none}
+.drow{display:grid;grid-template-columns:9em minmax(0,1fr) 4.4em;gap:10px;align-items:center;width:100%;font:inherit;font-size:13.5px;color:inherit;background:none;border:0;border-radius:8px;padding:8px 6px;text-align:left;cursor:pointer}
+.drow:hover,.drow[aria-pressed=true]{background:var(--soft)}
+.drow .tk{position:relative;height:10px;border-radius:99px;background:var(--soft)}
+.drow .tk i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--acc)}
+.drow .tk u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px}
+.drow .n{text-align:right;font-weight:700}
+.tabp[hidden]{display:none}
+@media(max-width:980px){.g2,.g2.eq{grid-template-columns:minmax(0,1fr)}.case-h{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.brief{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:7.5em minmax(0,1fr) 4em}}
+</style>
+<section class="sec" id="work"><div class="wrap">
+  <div class="sec-h"><div><h2>Case studies</h2><p>Five dashboards from the core of revenue and financial analysis, built on one fictional hospital group so every figure ties across them. Pick one, then filter, switch views and hover for detail.</p></div></div>
+  <div class="ctabs" role="tablist" id="ctabs" aria-label="Case studies">
+    <button role="tab" aria-selected="true" data-c="c1">Revenue performance</button><button role="tab" aria-selected="false" data-c="c2">Growth and profitability</button><button role="tab" aria-selected="false" data-c="c3">MIS pack and forecast</button><button role="tab" aria-selected="false" data-c="c4">Revenue cycle</button><button role="tab" aria-selected="false" data-c="c5">Financial statements</button>
   </div>
 
-  <!-- ════ TAB 1: GROWTH DRIVERS ════ -->
-  <div class="dash-panel" id="panel1">
-    <div class="kpi-strip reveal">
-      <div class="kpi blue"><div class="kpi-l">Total Growth</div><div class="kpi-v mono">+$7.17M</div><div class="kpi-ch up">+31.0%</div></div>
-      <div class="kpi green"><div class="kpi-l">Price Effect</div><div class="kpi-v mono">+$3.78M</div><div class="kpi-ch up">53% mix</div></div>
-      <div class="kpi violet"><div class="kpi-l">Volume Effect</div><div class="kpi-v mono">+$461K</div><div class="kpi-ch up">6% mix</div></div>
-      <div class="kpi amber"><div class="kpi-l">Utilization</div><div class="kpi-v mono">+$3.10M</div><div class="kpi-ch up">43% mix</div></div>
-      <div class="kpi red"><div class="kpi-l">Mix Effect</div><div class="kpi-v mono">-$175K</div><div class="kpi-ch dn">-2% mix</div></div>
+  <!-- CASE 1 -->
+  <article class="case" id="c1" role="tabpanel">
+    <div class="case-h">
+      <div><span class="tag">Revenue analytics</span><h3 id="c1t">Revenue performance against target</h3></div>
+      <div class="brief">
+        <div><b>Business question</b>Are we on target this year, and which departments are carrying or dragging the result?</div>
+        <div><b>What the dashboard does</b>Tracks revenue monthly against target and last year, by department, with hospital KPIs.</div>
+        <div><b>Skills shown</b>KPI design, target tracking, YoY analysis, drill-down by department.</div>
+      </div>
     </div>
+    <div class="card dash">
+      <div class="bar">
+        <div class="ttl">Revenue performance<small>Year to date, Jan to Nov 2026, EGP m</small></div>
+        <div class="ctrls"><label class="note" for="d1f">Department</label><select id="d1f"></select></div>
+      </div>
+      <div class="tiles" id="d1k"></div>
+      <div class="g2">
+        <div class="panel"><h4 id="d1ct">Monthly revenue</h4><div class="sub">Actual against target and last year, EGP m</div>
+          <svg class="ch" id="d1c" role="img" aria-label="Monthly revenue, target and last year"></svg>
+          <div class="lg"><span><i style="background:var(--acc)"></i>Actual 2026</span><span><i class="ln" style="background:var(--ink)"></i>Target</span><span><i class="ln" style="background:var(--py)"></i>2025</span><span><i style="background:var(--py);opacity:.6"></i>December forecast</span></div>
+        </div>
+        <div class="panel"><h4>By department</h4><div class="sub">Bar: actual. Tick: target. Click a row to filter.</div><div id="d1d"></div></div>
+      </div>
+      <div class="insight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg><p id="d1i"></p></div>
+    </div>
+  </article>
 
-    <div class="d-card reveal">
-      <div class="d-card-head"><span class="d-card-t">Growth Drivers Waterfall — Price vs Volume vs Mix</span><span class="d-card-badge" style="background:var(--violet-soft);color:var(--violet)">PVM Analysis</span></div>
-      <div class="d-card-body"><div class="chart-wrap tall"><canvas id="c_waterfall"></canvas></div>
-        <div class="insight info">
-          <div class="insight-ic">💡</div>
-          <div class="insight-tx"><strong>Price-led growth.</strong> 53% of total growth came from pricing actions, indicating strong pricing power. However, mix effect turned negative (-$175K) due to declining premium product share — a leading indicator worth monitoring closely in Q4.</div>
+  <!-- CASE 2 -->
+  <article class="case" id="c2" role="tabpanel" hidden>
+    <div class="case-h">
+      <div><span class="tag">Growth drivers and profitability</span><h3 id="c2t">What drove growth, and where margin is made</h3></div>
+      <div class="brief">
+        <div><b>Business question</b>Did revenue grow from more patients, a richer case mix or higher prices, and is that growth profitable?</div>
+        <div><b>What the dashboard does</b>Splits growth into price, volume and mix, tracks payer mix and yield, and ranks physicians and service lines by margin.</div>
+        <div><b>Skills shown</b>Price/volume/mix decomposition, payer analysis, contribution margin, physician profitability.</div>
+      </div>
+    </div>
+    <div class="card dash">
+      <div class="bar">
+        <div class="ttl">Growth and profitability<small>Full year 2026 (latest estimate) vs 2025, EGP m</small></div>
+        <div class="seg" role="tablist" id="d2tabs">
+          <button role="tab" aria-selected="true" data-t="pvm">Price, volume, mix</button><button role="tab" aria-selected="false" data-t="pay">Payer mix</button><button role="tab" aria-selected="false" data-t="doc">Physicians</button><button role="tab" aria-selected="false" data-t="sl">Service lines</button>
         </div>
       </div>
-    </div>
-
-    <div class="grid-2 reveal">
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Driver Decomposition by Segment</span></div>
-        <div class="d-card-body">
-          <table class="dtable">
-            <thead><tr><th>Driver</th><th class="right">Amount</th><th class="right">Contribution</th><th class="right">Growth %</th></tr></thead>
-            <tbody>
-              <tr><td class="bold">Price Effect</td><td class="right mono">$3,782,700</td><td class="right mono">53%</td><td class="right mono"><span style="color:var(--green)">+17%</span></td></tr>
-              <tr><td class="bold">Utilization Effect</td><td class="right mono">$3,105,464</td><td class="right mono">43%</td><td class="right mono"><span style="color:var(--green)">+14%</span></td></tr>
-              <tr><td class="bold">Volume Effect</td><td class="right mono">$461,479</td><td class="right mono">6%</td><td class="right mono"><span style="color:var(--green)">+2%</span></td></tr>
-              <tr><td class="bold">Mix / Pharmacy</td><td class="right mono">($175,219)</td><td class="right mono">-2%</td><td class="right mono"><span style="color:var(--red)">-1%</span></td></tr>
-              <tr class="total-row"><td>Total Growth</td><td class="right mono">$7,174,424</td><td class="right mono">100%</td><td class="right mono">+31%</td></tr>
-            </tbody>
-          </table>
+      <div class="tabp" data-p="pvm">
+        <div class="tiles" id="d2k1"></div>
+        <div class="g2 eq">
+          <div class="panel"><h4>Inpatient revenue bridge, 2025 to 2026</h4><div class="sub">EGP m. Axis starts above zero so the effects are readable.</div><svg class="ch" id="d2w" role="img" aria-label="Revenue bridge from 2025 to 2026 by volume, mix and price"></svg></div>
+          <div class="panel"><h4>By specialty</h4><div class="sub">Admissions and average revenue per admission</div><div class="scroll"><table id="d2sp" class="stack"></table></div></div>
         </div>
       </div>
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Driver Mix</span></div>
-        <div class="d-card-body"><div class="chart-wrap"><canvas id="c_drivermix"></canvas></div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ════ TAB 2: INCOME STATEMENT ════ -->
-  <div class="dash-panel" id="panel2">
-    <div class="kpi-strip reveal">
-      <div class="kpi blue"><div class="kpi-l">Revenue</div><div class="kpi-v mono">$48.2M</div><div class="kpi-ch up">▲ 12.4%</div></div>
-      <div class="kpi green"><div class="kpi-l">Gross Profit</div><div class="kpi-v mono">$20.6M</div><div class="kpi-ch up">▲ 16.8%</div></div>
-      <div class="kpi violet"><div class="kpi-l">EBITDA</div><div class="kpi-v mono">$11.3M</div><div class="kpi-ch up">▲ 21.5%</div></div>
-      <div class="kpi amber"><div class="kpi-l">Operating Income</div><div class="kpi-v mono">$8.7M</div><div class="kpi-ch up">▲ 19.2%</div></div>
-      <div class="kpi pink"><div class="kpi-l">Net Income</div><div class="kpi-v mono">$6.2M</div><div class="kpi-ch up">▲ 18.4%</div></div>
-    </div>
-
-    <div class="grid-2 reveal">
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Income Statement — YTD vs PY</span><span class="d-card-badge" style="background:var(--blue-soft);color:var(--blue)">Common-Size</span></div>
-        <div class="d-card-body">
-          <table class="dtable">
-            <thead><tr><th>Line Item</th><th class="right">Current</th><th class="right">% Rev</th><th class="right">PY</th><th class="right">YoY</th></tr></thead>
-            <tbody>
-              <tr><td class="bold">Revenue</td><td class="right mono">$48,200</td><td class="right mono">100.0%</td><td class="right mono">$42,884</td><td class="right mono"><span style="color:var(--green)">+12.4%</span></td></tr>
-              <tr><td class="sub">COGS</td><td class="right mono">($27,580)</td><td class="right mono">57.2%</td><td class="right mono">($25,250)</td><td class="right mono">+9.2%</td></tr>
-              <tr class="total-row"><td>Gross Profit</td><td class="right mono">$20,620</td><td class="right mono">42.8%</td><td class="right mono">$17,634</td><td class="right mono"><span style="color:var(--green)">+16.9%</span></td></tr>
-              <tr><td class="sub">S&M</td><td class="right mono">($6,750)</td><td class="right mono">14.0%</td><td class="right mono">($6,260)</td><td class="right mono">+7.8%</td></tr>
-              <tr><td class="sub">R&D</td><td class="right mono">($3,180)</td><td class="right mono">6.6%</td><td class="right mono">($2,815)</td><td class="right mono">+13.0%</td></tr>
-              <tr><td class="sub">G&A</td><td class="right mono">($1,990)</td><td class="right mono">4.1%</td><td class="right mono">($1,860)</td><td class="right mono">+7.0%</td></tr>
-              <tr class="total-row"><td>Operating Income</td><td class="right mono">$8,700</td><td class="right mono">18.0%</td><td class="right mono">$6,699</td><td class="right mono"><span style="color:var(--green)">+29.9%</span></td></tr>
-              <tr><td class="sub">+ D&A</td><td class="right mono">$2,600</td><td class="right mono">5.4%</td><td class="right mono">$2,605</td><td class="right mono">-0.2%</td></tr>
-              <tr class="total-row"><td>EBITDA</td><td class="right mono">$11,300</td><td class="right mono">23.4%</td><td class="right mono">$9,304</td><td class="right mono"><span style="color:var(--green)">+21.5%</span></td></tr>
-              <tr><td class="sub">Interest & Tax</td><td class="right mono">($2,500)</td><td class="right mono">5.2%</td><td class="right mono">($2,066)</td><td class="right mono">+21.0%</td></tr>
-              <tr class="total-row"><td>Net Income</td><td class="right mono">$6,200</td><td class="right mono">12.9%</td><td class="right mono">$5,238</td><td class="right mono"><span style="color:var(--green)">+18.4%</span></td></tr>
-            </tbody>
-          </table>
+      <div class="tabp" data-p="pay" hidden>
+        <div class="tiles" id="d2k2"></div>
+        <div class="g2">
+          <div class="panel"><h4>Revenue share by payer</h4><div class="sub">2025 vs 2026</div><div id="d2pm"></div><div class="lg" id="d2pl"></div></div>
+          <div class="panel"><h4>Yield by payer</h4><div class="sub">Net revenue as a share of list price, after contracted discounts</div><div class="scroll"><table id="d2py" class="stack"></table></div></div>
         </div>
       </div>
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Margin Trend Analysis</span></div>
-        <div class="d-card-body"><div class="chart-wrap tall"><canvas id="c_margins"></canvas></div></div>
-      </div>
-    </div>
-
-    <div class="d-card reveal">
-      <div class="d-card-body" style="padding-top:1rem">
-        <div class="insight pos">
-          <div class="insight-ic">✅</div>
-          <div class="insight-tx"><strong>Operating leverage in action.</strong> Revenue grew 12.4% but Operating Income grew 29.9% — a 2.4x leverage ratio. Gross margin expanded 180bps as cost growth (9.2%) lagged revenue growth, while disciplined S&M spending (+7.8%) reinforced margin expansion. R&D investment outpaced revenue at +13% — appropriate for sustaining future growth.</div>
+      <div class="tabp" data-p="doc" hidden>
+        <div class="tiles" id="d2k3"></div>
+        <div class="g2 eq">
+          <div class="panel"><h4>Revenue vs contribution margin, 24 physicians</h4><div class="sub">Bubble size: patients seen. Lines: medians.</div><svg class="ch" id="d2s" role="img" aria-label="Physician revenue against margin"></svg></div>
+          <div class="panel"><h4>Top contributors</h4><div class="sub">By contribution, EGP m</div><div class="scroll"><table id="d2dt" class="stack"></table></div></div>
         </div>
       </div>
+      <div class="tabp" data-p="sl" hidden>
+        <div class="tiles" id="d2k4"></div>
+        <div class="panel"><h4>Contribution margin by service line</h4><div class="sub">Revenue less direct costs (drugs, consumables, direct staff, doctors' fees), EGP m</div><div class="scroll"><table id="d2cm"></table></div></div>
+      </div>
+      <div class="insight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg><p id="d2i"></p></div>
     </div>
-  </div>
+  </article>
 
-  <!-- ════ TAB 3: 3-STATEMENT MODEL ════ -->
-  <div class="dash-panel" id="panel3">
-    <div class="kpi-strip reveal">
-      <div class="kpi blue"><div class="kpi-l">Total Assets</div><div class="kpi-v mono">$78.4M</div><div class="kpi-ch up">▲ 14.2%</div></div>
-      <div class="kpi green"><div class="kpi-l">Equity</div><div class="kpi-v mono">$42.6M</div><div class="kpi-ch up">▲ 17.1%</div></div>
-      <div class="kpi violet"><div class="kpi-l">Cash</div><div class="kpi-v mono">$14.2M</div><div class="kpi-ch up">▲ 8.4%</div></div>
-      <div class="kpi amber"><div class="kpi-l">D/E Ratio</div><div class="kpi-v mono">0.42x</div><div class="kpi-ch nt">→ Stable</div></div>
-      <div class="kpi cyan"><div class="kpi-l">Current Ratio</div><div class="kpi-v mono">2.18x</div><div class="kpi-ch up">▲ 0.12</div></div>
+  <!-- CASE 3 -->
+  <article class="case" id="c3" role="tabpanel" hidden>
+    <div class="case-h">
+      <div><span class="tag">FP&amp;A</span><h3 id="c3t">Monthly MIS pack: budget vs actual and forecast</h3></div>
+      <div class="brief">
+        <div><b>Business question</b>How did the month close against budget, why, and where will the year land?</div>
+        <div><b>What the dashboard does</b>P&amp;L variance by line, an EBITDA bridge from budget to actual, written commentary and a rolling 12-month forecast.</div>
+        <div><b>Skills shown</b>Variance analysis, management commentary, EBITDA bridge, rolling forecast, scenarios.</div>
+      </div>
     </div>
+    <div class="card dash">
+      <div class="bar">
+        <div class="ttl">MIS pack<small>Hospital P&amp;L, EGP m</small></div>
+        <div class="ctrls"><label class="note" for="d3m">Month</label><select id="d3m"></select><div class="seg" role="tablist" id="d3v"><button role="tab" aria-selected="true" data-v="m">Month</button><button role="tab" aria-selected="false" data-v="y">Year to date</button></div></div>
+      </div>
+      <div class="tiles" id="d3k"></div>
+      <div class="g2">
+        <div class="panel"><h4>P&amp;L variance</h4><div class="sub" id="d3s"></div><div class="scroll"><table id="d3t"></table></div></div>
+        <div class="panel"><h4>EBITDA bridge, budget to actual</h4><div class="sub">Green helped EBITDA, red hurt it. Axis starts above zero.</div><svg class="ch" id="d3w" role="img" aria-label="EBITDA bridge from budget to actual"></svg></div>
+      </div>
+      <div class="panel" style="margin-top:16px"><h4>Commentary</h4><div class="sub">Written from the numbers above, as it would go to management</div><ul id="d3c" style="margin:0;padding-left:1.2em;font-size:14.5px"></ul></div>
+      <div class="panel" style="margin-top:16px">
+        <div class="bar" style="margin-bottom:8px"><div><h4>Rolling 12-month revenue forecast</h4><div class="sub" style="margin:0">Same month last year grown at the scenario rate, EGP m</div></div>
+          <div class="seg" role="tablist" id="d3f"><button role="tab" aria-selected="false" data-s="down">Downside</button><button role="tab" aria-selected="true" data-s="base">Base</button><button role="tab" aria-selected="false" data-s="up">Upside</button></div></div>
+        <div class="tiles" id="d3fk"></div>
+        <svg class="ch" id="d3fc" role="img" aria-label="Rolling twelve month revenue forecast"></svg>
+        <div class="lg"><span><i class="ln" style="background:var(--ink)"></i>Actual</span><span><i class="ln" style="background:var(--acc)"></i>Forecast, selected scenario</span><span><i style="background:var(--accs)"></i>Downside to upside range</span></div>
+      </div>
+    </div>
+  </article>
 
-    <div class="grid-2 reveal">
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Balance Sheet — Summary</span><span class="d-card-badge" style="background:var(--violet-soft);color:var(--violet)">As-of</span></div>
-        <div class="d-card-body">
-          <table class="dtable">
-            <tbody>
-              <tr><td class="bold" colspan="2" style="background:var(--surface2);text-transform:uppercase;font-size:.65rem;letter-spacing:1px;color:var(--blue)">ASSETS</td></tr>
-              <tr><td class="sub">Cash & Equivalents</td><td class="right mono">$14,200</td></tr>
-              <tr><td class="sub">Accounts Receivable</td><td class="right mono">$8,640</td></tr>
-              <tr><td class="sub">Inventory</td><td class="right mono">$5,820</td></tr>
-              <tr><td class="sub">Other Current</td><td class="right mono">$2,140</td></tr>
-              <tr class="total-row"><td>Current Assets</td><td class="right mono">$30,800</td></tr>
-              <tr><td class="sub">PP&E (net)</td><td class="right mono">$32,400</td></tr>
-              <tr><td class="sub">Intangibles</td><td class="right mono">$15,200</td></tr>
-              <tr class="total-row"><td>Total Assets</td><td class="right mono">$78,400</td></tr>
-              <tr><td class="bold" colspan="2" style="background:var(--surface2);text-transform:uppercase;font-size:.65rem;letter-spacing:1px;color:var(--red)">LIABILITIES & EQUITY</td></tr>
-              <tr><td class="sub">Accounts Payable</td><td class="right mono">$6,820</td></tr>
-              <tr><td class="sub">Short-term Debt</td><td class="right mono">$3,420</td></tr>
-              <tr><td class="sub">Other Current</td><td class="right mono">$3,880</td></tr>
-              <tr class="total-row"><td>Current Liabilities</td><td class="right mono">$14,120</td></tr>
-              <tr><td class="sub">Long-term Debt</td><td class="right mono">$15,200</td></tr>
-              <tr><td class="sub">Other LT</td><td class="right mono">$6,480</td></tr>
-              <tr class="total-row"><td>Equity</td><td class="right mono">$42,600</td></tr>
-              <tr class="total-row"><td>Total L+E</td><td class="right mono">$78,400</td></tr>
-            </tbody>
-          </table>
+  <!-- CASE 4 -->
+  <article class="case" id="c4" role="tabpanel" hidden>
+    <div class="case-h">
+      <div><span class="tag">Revenue cycle</span><h3 id="c4t">Revenue leakage and collections</h3></div>
+      <div class="brief">
+        <div><b>Business question</b>How much billed revenue is denied, delayed or never collected, and which payers and causes are behind it?</div>
+        <div><b>What the dashboard does</b>Follows claims from billing to collection, ages receivables by payer and traces denials to root cause.</div>
+        <div><b>Skills shown</b>Revenue leakage analysis, AR aging, DSO, denial management, cash impact sizing.</div>
+      </div>
+    </div>
+    <div class="card dash">
+      <div class="bar">
+        <div class="ttl">Revenue cycle<small>Insurer, corporate and government claims, year to date Nov 2026, EGP m</small></div>
+      </div>
+      <div class="tiles" id="d4k"></div>
+      <div class="g2 eq">
+        <div class="panel"><h4>From billed to retained</h4><div class="sub">Where claim value goes, EGP m</div><div id="d4f"></div></div>
+        <div class="panel"><h4>Receivables aging by payer</h4><div class="sub">EGP m, by days outstanding</div><div id="d4a"></div><div class="lg" id="d4al"></div></div>
+      </div>
+      <div class="g2 eq" style="margin-top:16px">
+        <div class="panel"><h4>Denial rate by month</h4><div class="sub">Share of claim value denied on first submission</div><svg class="ch" id="d4d" role="img" aria-label="Monthly denial rate"></svg></div>
+        <div class="panel"><h4>Denials by root cause</h4><div class="sub">Denied value year to date, EGP m, and the team that owns the fix</div><div id="d4r"></div>
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
+            <label for="d4s" style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>Target DSO</span><output id="d4o"></output></label>
+            <input type="range" id="d4s" min="40" max="100" step="1" style="width:100%;height:40px;accent-color:var(--acc)">
+            <p class="note" id="d4sr" style="margin:0"></p>
+          </div>
         </div>
       </div>
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Cash Flow Statement — YTD</span><span class="d-card-badge" style="background:var(--green-soft);color:var(--green)">Reconciled</span></div>
-        <div class="d-card-body">
-          <table class="dtable">
-            <tbody>
-              <tr><td class="bold" colspan="2" style="background:var(--surface2);text-transform:uppercase;font-size:.65rem;letter-spacing:1px;color:var(--green)">OPERATING</td></tr>
-              <tr><td>Net Income</td><td class="right mono">$6,200</td></tr>
-              <tr><td>+ D&A</td><td class="right mono">$2,600</td></tr>
-              <tr><td>+ Stock Comp</td><td class="right mono">$580</td></tr>
-              <tr><td>Δ Working Capital</td><td class="right mono">($1,420)</td></tr>
-              <tr class="total-row"><td>Cash from Operations</td><td class="right mono">$7,960</td></tr>
-              <tr><td class="bold" colspan="2" style="background:var(--surface2);text-transform:uppercase;font-size:.65rem;letter-spacing:1px;color:var(--amber)">INVESTING</td></tr>
-              <tr><td>CapEx</td><td class="right mono">($3,200)</td></tr>
-              <tr><td>Acquisitions</td><td class="right mono">($1,800)</td></tr>
-              <tr class="total-row"><td>Cash from Investing</td><td class="right mono">($5,000)</td></tr>
-              <tr><td class="bold" colspan="2" style="background:var(--surface2);text-transform:uppercase;font-size:.65rem;letter-spacing:1px;color:var(--violet)">FINANCING</td></tr>
-              <tr><td>Debt Repayment</td><td class="right mono">($1,200)</td></tr>
-              <tr><td>Dividends</td><td class="right mono">($650)</td></tr>
-              <tr class="total-row"><td>Cash from Financing</td><td class="right mono">($1,850)</td></tr>
-              <tr class="total-row"><td>Net Change in Cash</td><td class="right mono">$1,110</td></tr>
-              <tr><td>Free Cash Flow</td><td class="right mono">$4,760</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="insight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg><p id="d4i"></p></div>
+    </div>
+  </article>
+
+  <!-- CASE 5 -->
+  <article class="case" id="c5" role="tabpanel" hidden>
+    <div class="case-h">
+      <div><span class="tag">Financial analysis</span><h3 id="c5t">Financial statements</h3></div>
+      <div class="brief">
+        <div><b>Business question</b>Is revenue growth turning into profit, and is profit turning into cash?</div>
+        <div><b>What the dashboard does</b>Ties the year's P&amp;L, balance sheet and cash flow together, with margins and working capital days.</div>
+        <div><b>Skills shown</b>Three-statement analysis, common-size P&amp;L, cash conversion, working capital.</div>
       </div>
     </div>
-
-    <div class="d-card reveal">
-      <div class="d-card-body" style="padding-top:1rem">
-        <div class="insight pos">
-          <div class="insight-ic">💰</div>
-          <div class="insight-tx"><strong>Healthy capital structure.</strong> D/E of 0.42x and Current Ratio of 2.18x indicate strong liquidity. FCF of $4.76M (60% of CFO) provides flexibility for both growth investments and shareholder returns. Working capital consumed $1.42M as growth accelerated — within expected range.</div>
-        </div>
+    <div class="card dash">
+      <div class="bar"><div class="ttl">Financial statements<small>Full year 2026 latest estimate vs 2025, EGP m</small></div></div>
+      <div class="tiles" id="d5k"></div>
+      <div class="g2 eq">
+        <div class="panel"><h4>Income statement</h4><div class="sub">Common-size, with growth on 2025</div><div class="scroll"><table id="d5pl"></table></div></div>
+        <div class="panel"><h4>Monthly EBITDA margin</h4><div class="sub">2026 actual against budget; December is forecast</div><svg class="ch" id="d5m" role="img" aria-label="Monthly EBITDA margin against budget"></svg>
+          <div class="lg"><span><i class="ln" style="background:var(--acc)"></i>Actual</span><span><i class="ln" style="background:var(--ink)"></i>Budget</span></div></div>
       </div>
-    </div>
-  </div>
-
-  <!-- ════ TAB 4: WORKING CAPITAL ════ -->
-  <div class="dash-panel" id="panel4">
-    <div class="kpi-strip reveal">
-      <div class="kpi blue"><div class="kpi-l">DSO</div><div class="kpi-v mono">52 days</div><div class="kpi-ch dn">▲ 4 days</div></div>
-      <div class="kpi green"><div class="kpi-l">DPO</div><div class="kpi-v mono">68 days</div><div class="kpi-ch up">▲ 6 days</div></div>
-      <div class="kpi amber"><div class="kpi-l">DIO</div><div class="kpi-v mono">41 days</div><div class="kpi-ch up">▼ 3 days</div></div>
-      <div class="kpi violet"><div class="kpi-l">CCC</div><div class="kpi-v mono">25 days</div><div class="kpi-ch up">▼ 5 days</div></div>
-      <div class="kpi cyan"><div class="kpi-l">NWC</div><div class="kpi-v mono">$16.7M</div><div class="kpi-ch up">▲ 8.5%</div></div>
-    </div>
-
-    <div class="d-card reveal">
-      <div class="d-card-head"><span class="d-card-t">Cash Conversion Cycle Trend</span><span class="d-card-badge" style="background:var(--cyan);color:#fff">CCC Analysis</span></div>
-      <div class="d-card-body"><div class="chart-wrap tall"><canvas id="c_ccc"></canvas></div>
-        <div class="insight pos">
-          <div class="insight-ic">⚡</div>
-          <div class="insight-tx"><strong>CCC improved by 5 days YoY.</strong> The reduction is driven primarily by extending DPO from 62 to 68 days (better supplier negotiation) and lowering DIO from 44 to 41 days (improved inventory turns). DSO trending up — collections team should focus on aging buckets &gt;60 days.</div>
-        </div>
+      <div class="g2 eq" style="margin-top:16px">
+        <div class="panel"><h4>Balance sheet</h4><div class="sub">At year end</div><div class="scroll"><table id="d5bs"></table></div></div>
+        <div class="panel"><h4>Cash flow, 2026</h4><div class="sub">Indirect method; closing cash ties to the balance sheet</div><div class="scroll"><table id="d5cf"></table></div>
+          <h4 style="margin-top:20px">Working capital days</h4><div class="sub">Receivables on insured revenue; stock and payables on supplies</div><div class="scroll"><table id="d5wc"></table></div></div>
       </div>
+      <div class="insight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg><p id="d5i"></p></div>
     </div>
+  </article>
+</div></section>
 
-    <div class="grid-2 reveal">
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Working Capital Components</span></div>
-        <div class="d-card-body">
-          <table class="dtable">
-            <thead><tr><th>Component</th><th class="right">Current</th><th class="right">PY</th><th class="right">Δ</th></tr></thead>
-            <tbody>
-              <tr><td class="bold">Accounts Receivable</td><td class="right mono">$8,640</td><td class="right mono">$7,860</td><td class="right mono"><span style="color:var(--red)">+$780</span></td></tr>
-              <tr><td class="bold">Inventory</td><td class="right mono">$5,820</td><td class="right mono">$5,640</td><td class="right mono"><span style="color:var(--red)">+$180</span></td></tr>
-              <tr><td class="bold">Prepaid Expenses</td><td class="right mono">$1,420</td><td class="right mono">$1,280</td><td class="right mono"><span style="color:var(--red)">+$140</span></td></tr>
-              <tr><td class="bold">Accounts Payable</td><td class="right mono">($6,820)</td><td class="right mono">($5,940)</td><td class="right mono"><span style="color:var(--green)">+$880</span></td></tr>
-              <tr><td class="bold">Accrued Expenses</td><td class="right mono">($2,420)</td><td class="right mono">($2,180)</td><td class="right mono"><span style="color:var(--green)">+$240</span></td></tr>
-              <tr class="total-row"><td>Net Working Capital</td><td class="right mono">$6,640</td><td class="right mono">$6,660</td><td class="right mono">($20)</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">AR Aging Analysis</span></div>
-        <div class="d-card-body"><div class="chart-wrap"><canvas id="c_aging"></canvas></div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ════ TAB 5: PROFITABILITY ════ -->
-  <div class="dash-panel" id="panel5">
-    <div class="kpi-strip reveal">
-      <div class="kpi blue"><div class="kpi-l">Total Physicians</div><div class="kpi-v mono">48</div></div>
-      <div class="kpi green"><div class="kpi-l">Avg Rev / Physician</div><div class="kpi-v mono">$712K</div><div class="kpi-ch up">▲ 8.2%</div></div>
-      <div class="kpi violet"><div class="kpi-l">Top Specialty</div><div class="kpi-v" style="font-size:1.1rem">Cardiology</div></div>
-      <div class="kpi amber"><div class="kpi-l">Avg Margin</div><div class="kpi-v mono">34.2%</div><div class="kpi-ch up">▲ 1.8pp</div></div>
-      <div class="kpi pink"><div class="kpi-l">Total Patients</div><div class="kpi-v mono">11,640</div><div class="kpi-ch up">▲ 12.4%</div></div>
-    </div>
-
-    <div class="d-card reveal">
-      <div class="d-card-head"><span class="d-card-t">Revenue by Specialty</span><span class="d-card-badge" style="background:var(--violet-soft);color:var(--violet)">Annual</span></div>
-      <div class="d-card-body"><div class="chart-wrap tall"><canvas id="c_spec"></canvas></div></div>
-    </div>
-
-    <div class="d-card reveal">
-      <div class="d-card-head"><span class="d-card-t">Top 10 Physicians by Revenue & Margin</span><span class="d-card-badge" style="background:var(--pink-soft);color:var(--pink)">Profitability</span></div>
-      <div class="d-card-body">
-        <table class="dtable">
-          <thead><tr><th>Physician</th><th>Specialty</th><th class="right">Revenue</th><th class="right">Direct Cost</th><th class="right">Contribution</th><th class="right">Margin</th><th class="right">Patients</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td class="bold">Dr. A. Hassan</td><td>Cardiology</td><td class="right mono">$1,420K</td><td class="right mono">($820K)</td><td class="right mono">$600K</td><td class="right mono"><span class="pill pill-g">42.3%</span></td><td class="right mono">1,240</td><td><span class="pill pill-g">Star</span></td></tr>
-            <tr><td class="bold">Dr. S. Mahmoud</td><td>Orthopedics</td><td class="right mono">$1,180K</td><td class="right mono">($710K)</td><td class="right mono">$470K</td><td class="right mono"><span class="pill pill-g">39.8%</span></td><td class="right mono">980</td><td><span class="pill pill-g">Star</span></td></tr>
-            <tr><td class="bold">Dr. M. Ibrahim</td><td>Neurology</td><td class="right mono">$1,050K</td><td class="right mono">($680K)</td><td class="right mono">$370K</td><td class="right mono"><span class="pill pill-g">35.2%</span></td><td class="right mono">820</td><td><span class="pill pill-g">Healthy</span></td></tr>
-            <tr><td class="bold">Dr. F. Nabil</td><td>Oncology</td><td class="right mono">$980K</td><td class="right mono">($650K)</td><td class="right mono">$330K</td><td class="right mono"><span class="pill pill-g">33.7%</span></td><td class="right mono">560</td><td><span class="pill pill-g">Healthy</span></td></tr>
-            <tr><td class="bold">Dr. R. Youssef</td><td>Cardiology</td><td class="right mono">$920K</td><td class="right mono">($580K)</td><td class="right mono">$340K</td><td class="right mono"><span class="pill pill-g">37.0%</span></td><td class="right mono">890</td><td><span class="pill pill-g">Healthy</span></td></tr>
-            <tr><td class="bold">Dr. H. Salem</td><td>Internal Med</td><td class="right mono">$850K</td><td class="right mono">($620K)</td><td class="right mono">$230K</td><td class="right mono"><span class="pill pill-a">27.1%</span></td><td class="right mono">1,450</td><td><span class="pill pill-b">Cash Cow</span></td></tr>
-            <tr><td class="bold">Dr. K. Adel</td><td>Pediatrics</td><td class="right mono">$720K</td><td class="right mono">($530K)</td><td class="right mono">$190K</td><td class="right mono"><span class="pill pill-a">26.4%</span></td><td class="right mono">1,680</td><td><span class="pill pill-b">Cash Cow</span></td></tr>
-            <tr><td class="bold">Dr. N. Farag</td><td>Gen Surgery</td><td class="right mono">$680K</td><td class="right mono">($520K)</td><td class="right mono">$160K</td><td class="right mono"><span class="pill pill-a">23.5%</span></td><td class="right mono">420</td><td><span class="pill pill-a">Question</span></td></tr>
-            <tr><td class="bold">Dr. L. Mostafa</td><td>Dermatology</td><td class="right mono">$620K</td><td class="right mono">($380K)</td><td class="right mono">$240K</td><td class="right mono"><span class="pill pill-g">38.7%</span></td><td class="right mono">1,920</td><td><span class="pill pill-g">Healthy</span></td></tr>
-            <tr><td class="bold">Dr. W. Karim</td><td>Urology</td><td class="right mono">$580K</td><td class="right mono">($420K)</td><td class="right mono">$160K</td><td class="right mono"><span class="pill pill-a">27.6%</span></td><td class="right mono">640</td><td><span class="pill pill-a">Question</span></td></tr>
-            <tr class="total-row"><td>Top 10 Total</td><td></td><td class="right mono">$9,000K</td><td class="right mono">($5,910K)</td><td class="right mono">$3,090K</td><td class="right mono">34.3%</td><td class="right mono">10,600</td><td></td></tr>
-          </tbody>
-        </table>
-        <div class="insight info">
-          <div class="insight-ic">💡</div>
-          <div class="insight-tx"><strong>Cardiology drives top performance.</strong> Dr. A. Hassan leads with $1.42M revenue at a 42.3% margin — combining high volume and premium specialty pricing. General Surgery and Urology show margin pressure (&lt;28%) despite specialist status, suggesting either pricing review or cost optimization opportunity.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid-2 reveal">
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Specialty Performance Mix</span></div>
-        <div class="d-card-body">
-          <table class="dtable">
-            <thead><tr><th>Specialty</th><th class="right">Physicians</th><th class="right">Revenue</th><th class="right">Avg Margin</th></tr></thead>
-            <tbody>
-              <tr><td class="bold">Cardiology</td><td class="right mono">8</td><td class="right mono">$5,840K</td><td class="right mono"><span style="color:var(--green)">39.8%</span></td></tr>
-              <tr><td class="bold">Orthopedics</td><td class="right mono">6</td><td class="right mono">$3,920K</td><td class="right mono"><span style="color:var(--green)">37.5%</span></td></tr>
-              <tr><td class="bold">Neurology</td><td class="right mono">4</td><td class="right mono">$2,840K</td><td class="right mono"><span style="color:var(--green)">35.2%</span></td></tr>
-              <tr><td class="bold">Oncology</td><td class="right mono">5</td><td class="right mono">$3,420K</td><td class="right mono"><span style="color:var(--green)">33.1%</span></td></tr>
-              <tr><td class="bold">Internal Med</td><td class="right mono">10</td><td class="right mono">$4,680K</td><td class="right mono">27.4%</td></tr>
-              <tr><td class="bold">Others</td><td class="right mono">15</td><td class="right mono">$5,500K</td><td class="right mono">28.2%</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="d-card">
-        <div class="d-card-head"><span class="d-card-t">Revenue per Patient — Top 5</span></div>
-        <div class="d-card-body"><div class="chart-wrap"><canvas id="c_revpt"></canvas></div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ════ TAB 6: BUDGET VS ACTUAL ════ -->
-  <div class="dash-panel" id="panel6">
-    <div class="kpi-strip reveal">
-      <div class="kpi blue"><div class="kpi-l">Total Budget</div><div class="kpi-v mono">$46.5M</div></div>
-      <div class="kpi green"><div class="kpi-l">Total Actual</div><div class="kpi-v mono">$48.2M</div></div>
-      <div class="kpi green"><div class="kpi-l">Variance</div><div class="kpi-v mono">+$1.7M</div><div class="kpi-ch up">+3.7%</div></div>
-      <div class="kpi amber"><div class="kpi-l">Favorable Months</div><div class="kpi-v mono">7 / 9</div></div>
-    </div>
-    <div class="d-card reveal">
-      <div class="d-card-head"><span class="d-card-t">Monthly Budget vs Actual</span></div>
-      <div class="d-card-body"><div class="chart-wrap tall"><canvas id="c_bva"></canvas></div>
-        <div class="insight pos">
-          <div class="insight-ic">🎯</div>
-          <div class="insight-tx"><strong>Strong budget overperformance.</strong> 7 of 9 months tracked above budget with September showing the largest favorable variance (+$263K, +6.6%). Underperformance in February tied to seasonal weakness and one-time customer churn event.</div>
-        </div>
-      </div>
-    </div>
-    <div class="d-card reveal">
-      <div class="d-card-head"><span class="d-card-t">Variance by Department</span></div>
-      <div class="d-card-body">
-        <table class="dtable">
-          <thead><tr><th>Department</th><th class="right">Budget</th><th class="right">Actual</th><th class="right">Variance $</th><th class="right">Var %</th><th>Driver</th></tr></thead>
-          <tbody>
-            <tr><td class="bold">Sales</td><td class="right mono">$22,000</td><td class="right mono">$23,400</td><td class="right mono"><span style="color:var(--green)">+$1,400</span></td><td class="right mono">+6.4%</td><td>New deals beat plan</td></tr>
-            <tr><td class="bold">Marketing</td><td class="right mono">$8,400</td><td class="right mono">$8,800</td><td class="right mono"><span style="color:var(--green)">+$400</span></td><td class="right mono">+4.8%</td><td>Campaign overperformance</td></tr>
-            <tr><td class="bold">Operations</td><td class="right mono">$10,200</td><td class="right mono">$10,000</td><td class="right mono"><span style="color:var(--red)">-$200</span></td><td class="right mono">-2.0%</td><td>Capacity constraint</td></tr>
-            <tr><td class="bold">Services</td><td class="right mono">$5,900</td><td class="right mono">$6,000</td><td class="right mono"><span style="color:var(--green)">+$100</span></td><td class="right mono">+1.7%</td><td>In line</td></tr>
-            <tr class="total-row"><td>Total</td><td class="right mono">$46,500</td><td class="right mono">$48,200</td><td class="right mono">+$1,700</td><td class="right mono">+3.7%</td><td></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- ════ TAB 7: FORECAST ════ -->
-  <div class="dash-panel" id="panel7">
-    <div class="kpi-strip reveal">
-      <div class="kpi cyan"><div class="kpi-l">FY Forecast</div><div class="kpi-v mono">$66.2M</div><div class="kpi-ch up">▲ 14.5%</div></div>
-      <div class="kpi blue"><div class="kpi-l">Q4 Forecast</div><div class="kpi-v mono">$18.0M</div></div>
-      <div class="kpi green"><div class="kpi-l">Best Case</div><div class="kpi-v mono">$69.8M</div></div>
-      <div class="kpi amber"><div class="kpi-l">Worst Case</div><div class="kpi-v mono">$62.4M</div></div>
-    </div>
-    <div class="d-card reveal">
-      <div class="d-card-head"><span class="d-card-t">12-Month Forecast with Confidence Interval</span><span class="d-card-badge" style="background:var(--amber-soft);color:var(--amber)">3-Scenario</span></div>
-      <div class="d-card-body"><div class="chart-wrap tall"><canvas id="c_forecast"></canvas></div>
-        <div class="insight info">
-          <div class="insight-ic">🔮</div>
-          <div class="insight-tx"><strong>FY trajectory remains strong.</strong> Base case projects $66.2M (+14.5% YoY), with $7.4M spread between best/worst cases reflecting volume sensitivity. Q4 historically delivers 27-30% of annual revenue — current pipeline supports the $18M target with 85% coverage.</div>
-        </div>
-      </div>
-    </div>
-    <div class="d-card reveal">
-      <div class="d-card-head"><span class="d-card-t">Key Forecast Drivers & Sensitivities</span></div>
-      <div class="d-card-body">
-        <table class="dtable">
-          <thead><tr><th>Driver</th><th class="right">Base</th><th class="right">Optimistic</th><th class="right">Conservative</th><th>Sensitivity</th></tr></thead>
-          <tbody>
-            <tr><td class="bold">Patient Volume Growth</td><td class="right mono">+8%</td><td class="right mono">+12%</td><td class="right mono">+4%</td><td><span class="pill pill-r">High</span></td></tr>
-            <tr><td class="bold">Avg Revenue / Patient</td><td class="right mono">$2,450</td><td class="right mono">$2,600</td><td class="right mono">$2,300</td><td><span class="pill pill-a">Medium</span></td></tr>
-            <tr><td class="bold">Payer Mix (Private %)</td><td class="right mono">62%</td><td class="right mono">68%</td><td class="right mono">58%</td><td><span class="pill pill-r">High</span></td></tr>
-            <tr><td class="bold">Collection Rate</td><td class="right mono">94.3%</td><td class="right mono">96.0%</td><td class="right mono">92.0%</td><td><span class="pill pill-a">Medium</span></td></tr>
-            <tr><td class="bold">New Services Launch</td><td class="right mono">Q3</td><td class="right mono">Q2</td><td class="right mono">Q4</td><td><span class="pill pill-g">Low</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-</div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-<div class="max-w">
-  <div class="stag">Expertise</div>
-  <div class="stitle">What I Do</div>
-  <p class="sdesc">Core competencies across financial planning, analysis, and business intelligence.</p>
-  <div class="sk-grid">
-    <div class="sk reveal"><h4>FP&A</h4><p>Budgeting, forecasting & variance analysis</p><div class="sk-bar"><div class="sk-fill" style="width:95%;background:var(--blue)"></div></div></div>
-    <div class="sk reveal"><h4>3-Statement Modeling</h4><p>P&L, BS, and CF integration</p><div class="sk-bar"><div class="sk-fill" style="width:90%;background:var(--violet)"></div></div></div>
-    <div class="sk reveal"><h4>Growth Drivers Analysis</h4><p>Price/Volume/Mix decomposition</p><div class="sk-bar"><div class="sk-fill" style="width:92%;background:var(--green)"></div></div></div>
-    <div class="sk reveal"><h4>Working Capital</h4><p>CCC, DSO/DPO/DIO optimization</p><div class="sk-bar"><div class="sk-fill" style="width:88%;background:var(--cyan)"></div></div></div>
-    <div class="sk reveal"><h4>Profitability Analysis</h4><p>Contribution margin & physician profit</p><div class="sk-bar"><div class="sk-fill" style="width:93%;background:var(--pink)"></div></div></div>
-    <div class="sk reveal"><h4>Variance Analysis</h4><p>Budget vs actual & root-cause analysis</p><div class="sk-bar"><div class="sk-fill" style="width:92%;background:var(--amber)"></div></div></div>
-    <div class="sk reveal"><h4>Advanced Excel</h4><p>Power Query, dynamic models, VBA</p><div class="sk-bar"><div class="sk-fill" style="width:95%;background:var(--blue)"></div></div></div>
-    <div class="sk reveal"><h4>Power BI</h4><p>DAX, data modeling & reporting</p><div class="sk-bar"><div class="sk-fill" style="width:82%;background:var(--cyan)"></div></div></div>
-  </div>
-</div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="exp" style="background:var(--surface2)">
-<div class="max-w">
-  <div class="stag">Career</div>
-  <div class="stitle">Experience</div>
-  <p class="sdesc"></p>
+<style>
+.tl{display:grid;gap:14px}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px clamp(20px,4vw,48px);padding:24px clamp(18px,3vw,32px)}
+.job h3{font-size:20px}.job .org{font-weight:600;color:var(--acc);margin:6px 0 2px;font-size:15px}.job .when{font-size:14px;color:var(--mute);margin:0}
+.job ul{margin:0;padding-left:1.1em;color:var(--mute)}.job li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tags span{font-size:12.5px;font-weight:600;background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="experience" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>Experience</h2></div>
   <div class="tl">
-    <div class="tl-i reveal"><div class="tl-dot"></div><div class="tl-d mono">Feb 2026 — Present</div><div class="tl-r">Senior Revenue Analyst</div><div class="tl-co">Andalusia Hospitals</div><div class="tl-tx">Leading revenue and profitability analysis across departments, specialties, and physicians. Building automated dashboards, financial models, and growth driver analyses for executive decision-making.</div><div class="tl-tags"><span class="tl-tag">Revenue Analysis</span><span class="tl-tag">FP&A</span><span class="tl-tag">Growth Drivers</span><span class="tl-tag">Power BI</span></div></div>
-    <div class="tl-i reveal"><div class="tl-dot"></div><div class="tl-d mono">Dec 2024 — Feb 2026</div><div class="tl-r">Financial Analyst</div><div class="tl-co">Andalusia Hospitals</div><div class="tl-tx">Variance analysis, budgeting and forecasting support, CRM & digital channel revenue tracking, revenue leakage identification.</div><div class="tl-tags"><span class="tl-tag">Variance Analysis</span><span class="tl-tag">Budgeting</span><span class="tl-tag">Excel</span></div></div>
-    <div class="tl-i reveal"><div class="tl-dot"></div><div class="tl-d mono">Nov 2023 — Nov 2024</div><div class="tl-r">Accountant</div><div class="tl-co">Panorama CDDS</div><div class="tl-tx">Managed financial transactions across 9 branches, AP/vendor reconciliations, payroll, and month-end closing.</div><div class="tl-tags"><span class="tl-tag">Accounting</span><span class="tl-tag">ERP</span></div></div>
-    <div class="tl-i reveal"><div class="tl-dot"></div><div class="tl-d mono">2024</div><div class="tl-r">🏆 1st Place — IMA Case Competition</div><div class="tl-co">IMA Leadership Summit</div><div class="tl-tx">Won first place demonstrating excellence in financial analysis and strategic thinking.</div></div>
-  </div>
-</div>
-</section>
-
-<!-- CERTS -->
-<section>
-<div class="max-w">
-  <div class="stag">Education</div>
-  <div class="stitle">Certifications</div>
-  <p class="sdesc"></p>
-  <div class="cert-g">
-    <div class="cert reveal"><div class="ic">🎓</div><h4>B.Sc. Accounting</h4><p>Damanhur University — English Section, 2024</p></div>
-    <div class="cert reveal"><div class="ic">📜</div><h4>CMA — Part 1</h4><p>Certified Management Accountant — In Progress</p></div>
-    <div class="cert reveal"><div class="ic">📊</div><h4>FMVA</h4><p>Financial Modeling & Valuation — CFI, In Progress</p></div>
-  </div>
-</div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" style="background:var(--surface2)">
-<div class="max-w">
-  <div class="cta-box">
-    <div class="stag">Contact</div>
-    <div class="stitle">Let's Work Together</div>
-    <p style="color:var(--ink2);font-size:.88rem;margin-top:.4rem">Open to discussing Financial Analysis, FP&A, Modeling, and Dashboard projects.</p>
-    <div class="c-links">
-      <a class="c-l" href="mailto:mohand.abdelaaty@outlook.com"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Email</a>
-      <a class="c-l" href="http://www.linkedin.com/in/mohand-abdelatty" target="_blank"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
-      <a class="c-l" href="tel:+201207982527"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>Phone</a>
-      <a class="c-l" href="https://wa.me/201207982527" target="_blank" style="color:#25D366;border-color:rgba(37,211,102,.3)"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    <div class="card job">
+      <div><h3>Senior Revenue Analyst</h3><p class="org">Andalusia Hospitals</p><p class="when">Feb 2026 to present</p></div>
+      <div><ul><li>Lead revenue and profitability analysis across departments, specialties and physicians.</li><li>Build automated dashboards, financial models and growth-driver analyses that support executive decisions.</li></ul>
+      <div class="tags"><span>Revenue analysis</span><span>FP&amp;A</span><span>Growth drivers</span><span>Power BI</span></div></div>
+    </div>
+    <div class="card job">
+      <div><h3>Financial Analyst</h3><p class="org">Andalusia Hospitals</p><p class="when">Dec 2024 to Feb 2026</p></div>
+      <div><ul><li>Ran variance analysis and supported the budgeting and forecasting cycles.</li><li>Tracked CRM and digital-channel revenue and identified revenue leakage.</li></ul>
+      <div class="tags"><span>Variance analysis</span><span>Budgeting</span><span>Forecasting</span><span>Excel</span></div></div>
+    </div>
+    <div class="card job">
+      <div><h3>Accountant</h3><p class="org">Panorama CDDS</p><p class="when">Nov 2023 to Nov 2024</p></div>
+      <div><ul><li>Managed financial transactions across 9 branches.</li><li>Handled AP and vendor reconciliations, payroll and month-end close.</li></ul>
+      <div class="tags"><span>Accounting</span><span>ERP</span><span>Month-end close</span></div></div>
     </div>
   </div>
-</div>
-</section>
+</div></section>
 
-<footer>© 2025 Mohand Abdelaaty — Financial & Revenue Analyst</footer>
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.sk .card{padding:24px}
+.sk h3{margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sk h3 i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--accs);color:var(--acc)}
+.sk dl{margin:0}.sk dl div{padding:10px 0;border-top:1px solid var(--line)}
+.sk dt{font-weight:600;font-size:15px}.sk dd{margin:2px 0 0;color:var(--mute);font-size:14px}
+</style>
+<section class="sec" id="skills" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>Skills and credentials</h2></div>
+  <div class="sk">
+    <div class="card"><h3><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></i>Revenue and FP&amp;A</h3><dl>
+      <div><dt>Revenue analytics</dt><dd>Department, specialty, physician and payer performance; price, volume and mix</dd></div>
+      <div><dt>FP&amp;A</dt><dd>Budgeting, rolling forecasts, variance analysis and commentary</dd></div>
+      <div><dt>Profitability</dt><dd>Contribution margin by service line and physician</dd></div>
+      <div><dt>Revenue cycle</dt><dd>Leakage, denials, AR aging, DSO and collections</dd></div>
+    </dl></div>
+    <div class="card"><h3><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i>Tools</h3><dl>
+      <div><dt>Power BI</dt><dd>DAX measures, data modelling, executive dashboards</dd></div>
+      <div><dt>Excel</dt><dd>Dynamic models, Power Query, VBA automation</dd></div>
+      <div><dt>ERP and accounting</dt><dd>AP, reconciliations, payroll, month-end close</dd></div>
+    </dl></div>
+    <div class="card"><h3><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i>Education and awards</h3><dl>
+      <div><dt>B.Sc. Accounting</dt><dd>Damanhur University, English section, 2024</dd></div>
+      <div><dt>CMA </dt><dd>Certified Management Accountant, in progress</dd></div>
+      <div><dt>FMVA</dt><dd>Financial Modeling &amp; Valuation Analyst (CFI), in progress</dd></div>
+      <div><dt>1st place, IMA Case Competition</dt><dd>IMA Leadership Summit, 2024</dd></div>
+    </dl></div>
+  </div>
+</div></section>
+
+<style>
+.ct{padding:clamp(28px,5vw,56px);background:var(--acc);color:#fff;border:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(24px,4vw,56px);align-items:center}
+.ct h2{color:#fff}.ct p{opacity:.85;margin:12px 0 0}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.cl a{display:block;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.12);text-decoration:none}
+.cl a:hover{background:rgba(255,255,255,.2)}
+.cl span{display:block;font-size:12.5px;opacity:.8}.cl b{font-weight:600;overflow-wrap:anywhere}
+footer{padding:28px 0 40px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="contact" style="padding-top:0"><div class="wrap">
+  <div class="card ct">
+    <div><h2>Let's talk</h2><p>Open to conversations about revenue analytics, FP&amp;A and finance roles. Happy to walk through any of these dashboards.</p></div>
+    <div class="cl">
+      <a href="mailto:mohand.abdelaaty@outlook.com"><span>Email</span><b>mohand.abdelaaty@outlook.com</b></a>
+      <a href="https://www.linkedin.com/in/mohand-abdelatty" target="_blank" rel="noopener"><span>LinkedIn</span><b>in/mohand-abdelatty</b></a>
+      <a href="https://wa.me/201207982527" target="_blank" rel="noopener"><span>WhatsApp</span><b>+20 120 798 2527</b></a>
+      <a href="tel:+201207982527"><span>Phone</span><b>+20 120 798 2527</b></a>
+    </div>
+  </div>
+</div></section>
+<footer><div class="wrap">© <span id="yr">2026</span> Mohand Abdelaaty. Dashboards use sample data for a fictional hospital group; no employer data is shown.</div></footer>
+
+<style>
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.14);padding:9px 12px;font-size:13px;line-height:1.45;max-width:260px;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}#tip b{font-weight:700}
+</style>
+<div id="tip" role="tooltip"></div>
 
 <script>
-const inited={};
-function showTab(n){
-  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
-  document.querySelectorAll('.dash-panel').forEach((p,i)=>{p.classList.toggle('active',i===n)});
-  document.querySelectorAll('.dash-panel.active .reveal:not(.on)').forEach(el=>obs.observe(el));
-  if(!inited[n]){initTab(n);inited[n]=true}
+{
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const f1=new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f0=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+const m=v=>f1.format(v), n0=v=>f0.format(v);
+const sm=v=>(v<0?'−':'+')+m(Math.abs(v));
+const pc=(v,d=1)=>(v*100).toFixed(d)+'%';
+const spc=(v,d=1)=>(v<0?'−':'+')+(Math.abs(v)*100).toFixed(d)+'%';
+const spp=(v,d=1)=>(v<0?'−':'+')+(Math.abs(v)*100).toFixed(d)+' pts';
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const cls=v=>v>=0?'pos':'neg';
+const NS='http://www.w3.org/2000/svg';
+const S=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const rng=(s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(20261213);
+const nz=a=>(rng()*2-1)*a;
+const niceStep=x=>{const p=Math.pow(10,Math.floor(Math.log10(x))),r=x/p;return (r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*p};
+const ro=new ResizeObserver(es=>{for(const e of es)e.target._draw&&e.target._draw()});
+const mount=(svg,f)=>{const fn=()=>{if(svg.clientWidth>0)f()};svg._draw=fn;if(!svg._o){ro.observe(svg);svg._o=1}fn()};
+const tiles=(id,arr)=>{$(id).innerHTML=arr.map(([l,v,s,c])=>`<div class="tile"><span>${l}</span><b>${v}</b>${s?`<small class="${c||'mute'}">${s}</small>`:''}</div>`).join('')};
+const tabs=(id,attr,fn)=>{const b=[...$(id).querySelectorAll('button')];b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-selected',y===x));fn(x.dataset[attr])}));b.forEach((x,i)=>x.addEventListener('keydown',e=>{const k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){const nx=b[(i+k+b.length)%b.length];nx.focus();nx.click()}}))};
+
+/* tooltip */
+const tip=$('tip');
+document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]');if(!t){tip.classList.remove('on');return}
+  tip.innerHTML=t.dataset.tip;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px'});
+document.addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+
+/* y axis + grid */
+function yAxis(svg,y,lo,hi,pl,W,fmt){const st=niceStep((hi-lo)/4);for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st){svg.append(S('line',{x1:pl,x2:W,y1:y(v),y2:y(v),stroke:'var(--line)'}));svg.append(S('text',{x:pl-8,y:y(v)+4,'text-anchor':'end'},fmt(v)))}}
+
+/* ================= one set of books (sample data) ================= */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+const WGT=[.081,.078,.083,.080,.084,.079,.077,.082,.085,.088,.090,.093];
+const YTD=11; // Jan..Nov actual, Dec forecast
+
+/* inpatient specialties: admissions & avg revenue per admission (EGP), 2025 -> 2026 */
+const SP=[['Cardiology',2100,62000,2350,69000],['Orthopedics',1900,55000,2050,61000],['General surgery',2800,38000,2850,42000],['Obstetrics',2600,26000,2500,29000],['Internal medicine',3500,21000,3700,23500],['Oncology',1300,48000,1450,54000]]
+  .map(([n,v0,p0,v1,p1])=>({n,v0,p0,v1,p1,r0:v0*p0/1e6,r1:v1*p1/1e6}));
+const IP1=sum(SP.map(s=>s.r1)),IP0=sum(SP.map(s=>s.r0));
+
+/* departments: full-year 2026 LE, 2025, actual/target ratio, unit, volumes, direct cost ratio */
+const DEP=[['Inpatient',IP1,IP0,1.02,'admissions',14900,14200,.56],['Outpatient clinics',241.2,201.5,1.026,'visits',335000,310000,.48],['Emergency',132.2,117.8,1.033,'visits',64500,62000,.61],['Cath lab',318.2,247.0,1.06,'procedures',3150,2600,.52],['Radiology',134.7,123.2,.962,'scans',91000,88000,.45],['Laboratory',96.3,86.1,1.047,'tests',428000,410000,.38],['Pharmacy',92.0,93.6,.939,'prescriptions',172000,180000,.78]]
+.map(([n,fy,py,ach,u,vol,vol0,dc])=>{
+  const spread=(tot,a)=>{const r=WGT.map(w=>w*(1+nz(a))),s=sum(r);return r.map(x=>tot*x/s)};
+  return {n,fy,py,ach,u,vol,vol0,dc,act:spread(fy,.035),ly:spread(py,.03),bud:WGT.map(w=>fy/ach*w)};
+});
+const tot=k=>MON.map((_,i)=>sum(DEP.map(d=>d[k][i])));
+const ACT=tot('act'),BUD=tot('bud'),LY=tot('ly');
+const ytd=a=>sum(a.slice(0,YTD));
+
+/* hospital operations */
+const BEDS=220;
+const OCC=WGT.map(w=>.74+(w-.077)/.016*.07+nz(.012));
+const PDAYS=OCC.map((o,i)=>BEDS*DAYS[i]*o);
+const ADM=WGT.map(w=>14900*w);
+const enc=d=>['Inpatient','Outpatient clinics','Emergency'].includes(d.n);
+/* monthly P&L (budget and actual) */
+const SUP_B=BUD.map(v=>v*.235),SUP_A=ACT.map(v=>v*(.244+nz(.004)));
+const FEE_B=BUD.map(v=>v*.17),FEE_A=ACT.map(v=>v*(.17+nz(.002)));
+const STF_B=MON.map((_,i)=>36+i*.25),STF_A=STF_B.map((v,i)=>v*(1.012+(i>5?.012:0)+nz(.006)));
+const OPX_B=MON.map(()=>14.5),OPX_A=MON.map(()=>14.1+nz(.4));
+const EB_B=MON.map((_,i)=>BUD[i]-SUP_B[i]-FEE_B[i]-STF_B[i]-OPX_B[i]),EB_A=MON.map((_,i)=>ACT[i]-SUP_A[i]-FEE_A[i]-STF_A[i]-OPX_A[i]);
+/* receivables base, shared by revenue cycle and statements */
+const RC=(()=>{const credit=ytd(ACT)*.76,P=[[.23,62],[.19,71],[.14,94],[.13,48],[.07,128]],cs=sum(P.map(p=>p[0])),ann=credit/sum(WGT.slice(0,YTD)),AR=sum(P.map(([w,d])=>ann*w/cs/365*d));return {ann,AR,DSO:AR/(ann/365)}})();
+
+/* ================= hero mini dashboard ================= */
+(function(){
+  const r=ytd(ACT),b=ytd(BUD);
+  $('hRev').textContent=m(r);
+  $('hAch').innerHTML=`${pc(r/b)} of target`;
+  const svg=$('spark');
+  mount(svg,()=>{svg.innerHTML='';const W=svg.clientWidth,H=svg.clientHeight,mx=Math.max(...ACT,...BUD)*1.05,bw=W/12;
+    const y=v=>H-6-(v/mx)*(H-12);
+    ACT.forEach((v,i)=>{const r=S('rect',{x:i*bw+bw*.18,y:y(v),width:bw*.64,height:H-6-y(v),rx:4,fill:i<YTD?'var(--acc)':'var(--py)',opacity:i<YTD?1:.6});r.dataset.tip=`<b>${MON[i]} 2026${i<YTD?'':' forecast'}</b><br>Revenue ${m(v)}<br>Target ${m(BUD[i])}`;svg.append(r)});
+    svg.append(S('polyline',{points:BUD.map((v,i)=>(i*bw+bw/2)+','+y(v)).join(' '),fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'4 4'}));
+  });
+  const top=[...DEP].sort((a,b)=>ytd(b.act)-ytd(a.act)).slice(0,4),mx=ytd(top[0].act);
+  $('hDept').innerHTML=top.map(d=>`<div class="mrow"><span>${d.n}</span><div class="tr"><i style="width:${ytd(d.act)/mx*100}%"></i></div><span class="n">${n0(ytd(d.act))}</span></div>`).join('');
+})();
+
+/* ================= CASE 1: revenue performance ================= */
+(function(){
+  const sel=$('d1f');
+  sel.innerHTML='<option value="all">All departments</option>'+DEP.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');
+  function draw(){
+    const k=sel.value,d=k==='all'?null:DEP[+k];
+    const A=d?d.act:ACT,B=d?d.bud:BUD,L=d?d.ly:LY;
+    const a=ytd(A),b=ytd(B),l=ytd(L);
+    if(!d){
+      const pd=sum(PDAYS.slice(0,YTD)),ipR=ytd(DEP[0].act),occ=pd/(BEDS*sum(DAYS.slice(0,YTD))),alos=pd/sum(ADM.slice(0,YTD));
+      const encY=sum(DEP.filter(enc).map(x=>x.vol))*sum(WGT.slice(0,YTD));
+      tiles('d1k',[['Revenue',m(a),`${spc(a/l-1)} vs 2025`,cls(a-l)],['Achievement vs target',pc(a/b),`${sm(a-b)} vs target`,cls(a-b)],['Revenue per patient, EGP',n0(a*1e6/encY),'inpatient, outpatient and ER'],['ARPOB, EGP',n0(ipR*1e6/pd),'inpatient revenue per occupied bed day'],['Bed occupancy',pc(occ),`ALOS ${alos.toFixed(1)} days`]]);
+    }else{
+      const sh=sum(WGT.slice(0,YTD)),v1=d.vol*sh,v0=d.vol0*sh,p1=a*1e6/v1,p0=l*1e6/v0;
+      tiles('d1k',[['Revenue',m(a),`${spc(a/l-1)} vs 2025`,cls(a-l)],['Achievement vs target',pc(a/b),`${sm(a-b)} vs target`,cls(a-b)],[`Volume, ${d.u}`,n0(v1),`${spc(v1/v0-1)} vs 2025`,cls(v1-v0)],[`Revenue per ${d.u.replace(/s$/,'')}, EGP`,n0(p1),`${spc(p1/p0-1)} vs 2025`,cls(p1-p0)],['Share of hospital revenue',pc(a/ytd(ACT)),'year to date']]);
+    }
+    $('d1ct').textContent=d?`Monthly revenue, ${d.n}`:'Monthly revenue, all departments';
+    const svg=$('d1c');
+    mount(svg,()=>{svg.innerHTML='';const W=svg.clientWidth,H=svg.clientHeight,pl=44,pb=26,pt=8,mx=Math.max(...A,...B,...L)*1.08;
+      const y=v=>pt+(1-v/mx)*(H-pt-pb),bw=(W-pl)/12,x=i=>pl+i*bw+bw/2;
+      yAxis(svg,y,0,mx,pl,W,v=>n0(v));
+      A.forEach((v,i)=>{svg.append(S('rect',{x:x(i)-bw*.3,y:y(v),width:bw*.6,height:y(0)-y(v),rx:4,fill:i<YTD?'var(--acc)':'var(--py)',opacity:i<YTD?1:.55}));
+        if(bw>30||i%2===0)svg.append(S('text',{x:x(i),y:H-6,'text-anchor':'middle'},MON[i]))});
+      [[L,'var(--py)',''],[B,'var(--ink)','5 4']].forEach(([s,c,da])=>svg.append(S('polyline',{points:s.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:c,'stroke-width':2,'stroke-dasharray':da,'stroke-linejoin':'round'})));
+      A.forEach((v,i)=>{const r=S('rect',{x:x(i)-bw/2,y:pt,width:bw,height:H-pt-pb,fill:'transparent'});r.dataset.tip=`<b>${MON[i]} 2026${i<YTD?'':' (forecast)'}</b><br>Actual ${m(v)}<br>Target ${m(B[i])} (${spc(v/B[i]-1)})<br>2025 ${m(L[i])} (${spc(v/L[i]-1)})`;svg.append(r)});
+    });
+    const mx=Math.max(...DEP.map(x=>Math.max(ytd(x.act),ytd(x.bud))));
+    $('d1d').innerHTML=[...DEP].sort((p,q)=>ytd(q.act)-ytd(p.act)).map(x=>{const i=DEP.indexOf(x),aa=ytd(x.act),bb=ytd(x.bud);
+      return `<button class="drow" data-i="${i}" aria-pressed="${k==i}" data-tip="<b>${x.n}</b><br>Actual ${m(aa)}<br>Target ${m(bb)}<br>Variance ${sm(aa-bb)}"><span>${x.n}</span><span class="tk"><i style="width:${aa/mx*100}%"></i><u style="left:${bb/mx*100}%"></u></span><span class="n ${cls(aa-bb)}">${pc(aa/bb,0)}</span></button>`}).join('');
+    const ranked=[...DEP].sort((p,q)=>(ytd(q.act)/ytd(q.bud))-(ytd(p.act)/ytd(p.bud)));
+    if(!d){
+      const best=ranked[0],worst=ranked[ranked.length-1];
+      $('c1t').textContent=`Revenue is ${pc(a/b-1)} ahead of target year to date, led by the ${best.n.toLowerCase()}`;
+      $('d1i').innerHTML=`<b>Year to date revenue of EGP ${m(a)}m is ${pc(a/b)} of target and ${spc(a/l-1)} on 2025.</b> ${best.n} is furthest ahead (${pc(ytd(best.act)/ytd(best.bud))} of target); ${worst.n.toLowerCase()} is furthest behind (${pc(ytd(worst.act)/ytd(worst.bud))}) and ${DEP.filter(x=>ytd(x.act)<ytd(x.bud)).length} departments in total are below target.`;
+    }else{
+      const sh=sum(WGT.slice(0,YTD)),vg=d.vol/d.vol0-1,pg=(a/l)/(d.vol/d.vol0)-1;
+      $('d1i').innerHTML=`<b>${d.n}: EGP ${m(a)}m, ${pc(a/b)} of target.</b> Against 2025, volume is ${spc(vg)} and average revenue per ${d.u.replace(/s$/,'')} is ${spc(pg)}, so ${Math.abs(pg)>Math.abs(vg)?'price':'volume'} explains most of the change. ${a<b?`The gap to target is EGP ${m(b-a)}m.`:''}`;
+    }
+  }
+  sel.addEventListener('change',draw);
+  $('d1d').addEventListener('click',e=>{const b=e.target.closest('.drow');if(!b)return;sel.value=sel.value===b.dataset.i?'all':b.dataset.i;draw()});
+  draw();
+})();
+
+/* ================= CASE 2: growth drivers & profitability ================= */
+(function(){
+  /* --- PVM on inpatient admissions --- */
+  const V0=sum(SP.map(s=>s.v0)),V1=sum(SP.map(s=>s.v1)),AP0=IP0*1e6/V0;
+  const VOL=(V1-V0)*AP0/1e6;
+  const MIX=sum(SP.map(s=>(s.v1/V1-s.v0/V0)*V1*s.p0))/1e6;
+  const PRICE=sum(SP.map(s=>(s.p1-s.p0)*s.v1))/1e6;
+  const growth=IP1-IP0;
+  tiles('d2k1',[['Inpatient revenue 2026',m(IP1),`${spc(IP1/IP0-1)} vs 2025`,'pos'],['Volume effect',sm(VOL),`admissions ${spc(V1/V0-1)}`,cls(VOL)],['Mix effect',sm(MIX),'shift between specialties',cls(MIX)],['Price effect',sm(PRICE),`${pc(PRICE/growth,0)} of growth`,cls(PRICE)]]);
+  const svg=$('d2w');
+  const steps=[['2025',IP0,'t'],['Volume',VOL,'d'],['Mix',MIX,'d'],['Price',PRICE,'d'],['2026',IP1,'t']];
+  mount(svg,()=>{svg.innerHTML='';const W=svg.clientWidth,H=svg.clientHeight,pl=44,pb=26,pt=18;
+    const lo=Math.floor(IP0*.82/50)*50,hi=IP1*1.04,y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),bw=(W-pl)/steps.length;
+    yAxis(svg,y,lo,hi,pl,W,v=>n0(v));
+    let run=0;steps.forEach(([l,v,t],i)=>{const x=pl+i*bw+bw*.2,w=bw*.6;let y0,y1,c;
+      if(t==='t'){y0=y(lo);y1=y(v);run=v;c='var(--acc)'}else{y0=y(run);y1=y(run+v);run+=v;c=v>=0?'var(--pos)':'var(--neg)'}
+      const r=S('rect',{x,y:Math.min(y0,y1),width:w,height:Math.max(2,Math.abs(y0-y1)),rx:4,fill:c});r.dataset.tip=`<b>${l}</b><br>${t==='t'?'Revenue':'Effect'} EGP ${t==='t'?m(v):sm(v)}m`;svg.append(r);
+      if(i<steps.length-1)svg.append(S('line',{x1:x+w,x2:x+bw,y1:y(run),y2:y(run),stroke:'var(--mute)','stroke-dasharray':'2 3'}));
+      svg.append(S('text',{x:x+w/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',style:'fill:var(--ink);font-weight:700'},t==='t'?m(v):sm(v)));
+      svg.append(S('text',{x:x+w/2,y:H-6,'text-anchor':'middle'},l));
+    });
+    svg.append(S('path',{d:`M${pl-6} ${y(lo)-4}l6-4 6 4`,fill:'none',stroke:'var(--mute)'}));
+  });
+  $('d2sp').innerHTML='<thead><tr><th>Specialty</th><th>Admissions</th><th>Change</th><th>Avg rev., EGP</th><th>Change</th></tr></thead><tbody>'+
+    SP.map(s=>`<tr><td>${s.n}</td><td>${n0(s.v1)}</td><td class="${cls(s.v1-s.v0)}">${spc(s.v1/s.v0-1)}</td><td>${n0(s.p1)}</td><td class="${cls(s.p1-s.p0)}">${spc(s.p1/s.p0-1)}</td></tr>`).join('')+
+    `<tr style="font-weight:700"><td>Total</td><td>${n0(V1)}</td><td>${spc(V1/V0-1)}</td><td>${n0(IP1*1e6/V1)}</td><td>${spc((IP1/V1)/(IP0/V0)-1)}</td></tr></tbody>`;
+  const pvmTxt=`<b>Inpatient revenue grew EGP ${m(growth)}m (${spc(IP1/IP0-1)}).</b> Price did ${pc(PRICE/growth,0)} of it and volume ${pc(VOL/growth,0)}. Mix added EGP ${m(MIX)}m as admissions shifted toward cardiology and oncology, which bill more per case, while obstetrics fell. Real growth, the part not explained by price, was ${pc((VOL+MIX)/IP0)}.`;
+
+  /* --- payer mix --- */
+  const PAY=[['Self-pay',.28,.24,1.00],['Insurer A',.22,.23,.86],['Insurer B',.18,.19,.82],['Insurer C',.12,.14,.80],['Corporate',.12,.13,.88],['Government',.08,.07,.72]];
+  const COL=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2'];
+  const R0=sum(DEP.map(d=>d.py)),R1=sum(DEP.map(d=>d.fy));
+  const y0=sum(PAY.map(p=>p[1]*p[3])),y1=sum(PAY.map(p=>p[2]*p[3]));
+  tiles('d2k2',[['Hospital revenue 2026',m(R1),`${spc(R1/R0-1)} vs 2025`,'pos'],['Self-pay share',pc(PAY[0][2],0),spp(PAY[0][2]-PAY[0][1],0)+' vs 2025','neg'],['Blended yield',pc(y1),spp(y1-y0)+' vs 2025',cls(y1-y0)],['Cost of the mix shift',m(R1*(y0-y1)/y1),'revenue lost to lower yield','neg']]);
+  const bar=(yr,k)=>`<div style="display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px;align-items:center;margin:10px 0"><b style="font-size:13px">${yr}</b><div style="display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px">${PAY.map((p,i)=>`<span style="flex:${p[k]};background:${COL[i]};display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:700" data-tip="<b>${p[0]}</b><br>${yr}: ${pc(p[k])} of revenue<br>EGP ${m((k===1?R0:R1)*p[k])}m">${p[k]>=.1?pc(p[k],0):''}</span>`).join('')}</div></div>`;
+  $('d2pm').innerHTML=bar('2025',1)+bar('2026',2);
+  $('d2pl').innerHTML=PAY.map((p,i)=>`<span><i style="background:${COL[i]}"></i>${p[0]}</span>`).join('');
+  $('d2py').innerHTML='<thead><tr><th>Payer</th><th>Share 2026</th><th>Change</th><th>Yield</th><th>Revenue</th></tr></thead><tbody>'+
+    PAY.map(p=>`<tr><td>${p[0]}</td><td>${pc(p[2],0)}</td><td class="${p[2]>=p[1]?'':'neg'}">${spp(p[2]-p[1],0)}</td><td>${pc(p[3],0)}</td><td>${m(R1*p[2])}</td></tr>`).join('')+'</tbody>';
+  const payTxt=`<b>Self-pay fell from ${pc(PAY[0][1],0)} to ${pc(PAY[0][2],0)} of revenue as insured patients grew.</b> Insurers pay ${pc(1-PAY[3][3],0)} to ${pc(1-PAY[1][3],0)} below list price, so blended yield dropped ${spp(y1-y0).replace('−','')}, worth about EGP ${m(R1*(y0-y1)/y1)}m this year. That is the case for renegotiating Insurer C, which grew fastest at the lowest commercial yield.`;
+
+  /* --- physicians --- */
+  const DOC=Array.from({length:24},(_,i)=>{const sp=SP[i%6].n,rev=4+Math.pow(rng(),1.4)*24,mg=.16+rng()*.3+(sp==='Cardiology'||sp==='Oncology'?.05:0),pts=Math.round(rev*55+rng()*300);return {n:'Dr. '+String(i+1).padStart(2,'0'),sp,rev,mg,pts,cm:rev*mg}});
+  const med=a=>{const s=[...a].sort((x,y)=>x-y);return (s[11]+s[12])/2};
+  const mR=med(DOC.map(d=>d.rev)),mM=med(DOC.map(d=>d.mg));
+  const top10=[...DOC].sort((a,b)=>b.cm-a.cm).slice(0,10),allCM=sum(DOC.map(d=>d.cm));
+  const lowQ=DOC.filter(d=>d.rev>mR&&d.mg<mM);
+  tiles('d2k3',[['Physician revenue',m(sum(DOC.map(d=>d.rev))),'24 consultants'],['Average margin',pc(allCM/sum(DOC.map(d=>d.rev))),'contribution after direct costs'],['Top 10 share',pc(sum(top10.map(d=>d.cm))/allCM,0),'of contribution'],['High revenue, low margin',String(lowQ.length),'physicians to review','neg']]);
+  const sv=$('d2s');
+  mount(sv,()=>{sv.innerHTML='';const W=sv.clientWidth,H=sv.clientHeight,pl=44,pb=30,pt=10,pr=10;
+    const xm=Math.max(...DOC.map(d=>d.rev))*1.08,ylo=.1,yhi=.56,x=v=>pl+v/xm*(W-pl-pr),y=v=>pt+(yhi-v)/(yhi-ylo)*(H-pt-pb);
+    yAxis(sv,y,.1,yhi,pl,W-pr,v=>pc(v,0));
+    for(let v=0;v<=xm;v+=niceStep(xm/5))sv.append(S('text',{x:x(v),y:H-10,'text-anchor':'middle'},n0(v)));
+    sv.append(S('text',{x:W-pr,y:H-10+14,'text-anchor':'end'},'Revenue, EGP m'));
+    sv.append(S('line',{x1:x(mR),x2:x(mR),y1:pt,y2:H-pb,stroke:'var(--mute)','stroke-dasharray':'3 3'}));
+    sv.append(S('line',{x1:pl,x2:W-pr,y1:y(mM),y2:y(mM),stroke:'var(--mute)','stroke-dasharray':'3 3'}));
+    DOC.forEach(d=>{const lq=d.rev>mR&&d.mg<mM,c=S('circle',{cx:x(d.rev),cy:y(d.mg),r:4+Math.sqrt(d.pts)/7,fill:lq?'var(--neg)':'var(--acc)','fill-opacity':.7,stroke:'var(--card)','stroke-width':2});
+      c.dataset.tip=`<b>${d.n}, ${d.sp}</b><br>Revenue EGP ${m(d.rev)}m<br>Margin ${pc(d.mg)}<br>Contribution EGP ${m(d.cm)}m<br>${n0(d.pts)} patients`;sv.append(c)});
+  });
+  $('d2dt').innerHTML='<thead><tr><th>Physician</th><th>Specialty</th><th>Revenue</th><th>Margin</th><th>Contribution</th></tr></thead><tbody>'+
+    top10.slice(0,7).map(d=>`<tr><td>${d.n}</td><td>${d.sp}</td><td>${m(d.rev)}</td><td>${pc(d.mg,0)}</td><td><b>${m(d.cm)}</b></td></tr>`).join('')+'</tbody>';
+  const docTxt=`<b>The top 10 physicians produce ${pc(sum(top10.map(d=>d.cm))/allCM,0)} of physician contribution.</b> ${lowQ.length} physicians sit in the red quadrant: above-median revenue but below-median margin. For them the conversation is about consumables, length of stay and fee terms rather than volume.`;
+
+  /* --- service lines --- */
+  const SL=DEP.map(d=>({n:d.n,rev:d.fy,cm:d.fy*(1-d.dc),p:1-d.dc})).sort((a,b)=>b.cm-a.cm);
+  const tR=sum(SL.map(s=>s.rev)),tC=sum(SL.map(s=>s.cm)),mxC=SL[0].cm;
+  const hi=[...SL].sort((a,b)=>b.p-a.p);
+  tiles('d2k4',[['Total contribution',m(tC),pc(tC/tR)+' margin'],['Highest margin',hi[0].n,pc(hi[0].p,0)],['Lowest margin',hi[hi.length-1].n,pc(hi[hi.length-1].p,0),'neg'],['Largest contributor',SL[0].n,'EGP '+m(SL[0].cm)+'m']]);
+  $('d2cm').innerHTML='<thead><tr><th>Service line</th><th>Revenue</th><th>Direct costs</th><th>Contribution</th><th>Margin</th><th style="width:34%;text-align:left">Contribution</th></tr></thead><tbody>'+
+    SL.map(s=>`<tr><td>${s.n}</td><td>${m(s.rev)}</td><td>${m(s.rev-s.cm)}</td><td><b>${m(s.cm)}</b></td><td class="${s.p<.3?'neg':''}">${pc(s.p,0)}</td><td style="text-align:left"><div style="height:10px;border-radius:99px;background:${s.p<.3?'var(--neg)':'var(--acc)'};width:${s.cm/mxC*100}%" data-tip="<b>${s.n}</b><br>Contribution EGP ${m(s.cm)}m<br>Margin ${pc(s.p)}"></div></td></tr>`).join('')+
+    `<tr style="font-weight:700"><td>Total</td><td>${m(tR)}</td><td>${m(tR-tC)}</td><td>${m(tC)}</td><td>${pc(tC/tR,0)}</td><td></td></tr></tbody>`;
+  const slTxt=`<b>Revenue rank and margin rank are different lists.</b> Inpatient brings the most contribution in money, but laboratory and radiology keep ${pc(hi[0].p,0)} and ${pc(hi[1].p,0)} of every pound billed, so referrals into them are worth protecting. Pharmacy keeps only ${pc(hi[hi.length-1].p,0)} and its volume is falling.`;
+
+  const TXT={pvm:pvmTxt,pay:payTxt,doc:docTxt,sl:slTxt};
+  const show=t=>{document.querySelectorAll('#c2 .tabp').forEach(p=>p.hidden=p.dataset.p!==t);$('d2i').innerHTML=TXT[t];document.querySelectorAll('#c2 svg.ch').forEach(s=>s._draw&&s._draw())};
+  tabs('d2tabs','t',show);show('pvm');
+  $('c2t').textContent=`Price did ${pc(PRICE/growth,0)} of inpatient growth; the payer shift quietly cost EGP ${m(R1*(y0-y1)/y1)}m`;
+})();
+
+/* ================= CASE 3: MIS pack ================= */
+(function(){
+  const LINES=[['Revenue',BUD,ACT,0],['Medical supplies and drugs',SUP_B,SUP_A,1],['Physician fees',FEE_B,FEE_A,1],['Staff costs',STF_B,STF_A,1],['Other operating costs',OPX_B,OPX_A,1]];
+  const sel=$('d3m');sel.innerHTML=MON.slice(0,YTD).map((x,i)=>`<option value="${i}">${x} 2026</option>`).join('');sel.value=YTD-1;
+  let view='m',scen='base';
+  const pick=(a,i)=>view==='m'?a[i]:sum(a.slice(0,i+1));
+  function draw(){
+    const i=+sel.value,lab=view==='m'?`${MON[i]} 2026`:`Jan to ${MON[i]} 2026`;
+    $('d3s').textContent=`${lab}. Favourable variance in green: revenue above budget, costs below it.`;
+    const rows=LINES.map(([n,b,a,c])=>{const B=pick(b,i),A=pick(a,i),v=A-B,fav=c?v<=0:v>=0;return {n,B,A,v,fav,c}});
+    const eb=pick(EB_B,i),ea=pick(EB_A,i),rb=rows[0].B,ra=rows[0].A;
+    tiles('d3k',[['Revenue',m(ra),`${sm(ra-rb)} vs budget (${spc(ra/rb-1)})`,cls(ra-rb)],['EBITDA',m(ea),`${sm(ea-eb)} vs budget (${spc(ea/eb-1)})`,cls(ea-eb)],['EBITDA margin',pc(ea/ra),`${spp(ea/ra-eb/rb)} vs budget`,cls(ea/ra-eb/rb)],['Full-year revenue landing',m(sum(ACT)),`${spc(sum(ACT)/sum(BUD)-1)} vs budget ${m(sum(BUD))}`,cls(sum(ACT)-sum(BUD))]]);
+    $('d3t').innerHTML='<thead><tr><th>Line</th><th>Budget</th><th>Actual</th><th>Variance</th><th>%</th></tr></thead><tbody>'+
+      rows.map(r=>`<tr><td>${r.n}</td><td>${m(r.c?-r.B:r.B)}</td><td>${m(r.c?-r.A:r.A)}</td><td class="${r.fav?'pos':'neg'}">${sm(r.c?-r.v:r.v)}</td><td class="${r.fav?'pos':'neg'}">${spc((r.c?-r.v:r.v)/r.B)}</td></tr>`).join('')+
+      `<tr style="font-weight:700"><td>EBITDA</td><td>${m(eb)}</td><td>${m(ea)}</td><td class="${cls(ea-eb)}">${sm(ea-eb)}</td><td class="${cls(ea-eb)}">${spc(ea/eb-1)}</td></tr></tbody>`;
+    const steps=[['Budget',eb,'t'],...rows.map(r=>[r.n.replace('Medical supplies and drugs','Supplies').replace('Other operating costs','Other opex').replace('Physician fees','Fees').replace('Staff costs','Staff'),r.c?-r.v:r.v,'d']),['Actual',ea,'t']];
+    const svg=$('d3w');
+    mount(svg,()=>{svg.innerHTML='';const W=svg.clientWidth,H=svg.clientHeight,pl=44,pb=26,pt=20;
+      let run=0,ext=[];steps.forEach(([,v,t])=>{run=t==='t'?v:run+v;ext.push(run)});
+      const lo0=Math.min(...ext),hi0=Math.max(...ext),span=hi0-lo0||1,lo=lo0-span*1.4,hi=hi0+span*.35;
+      const y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),bw=(W-pl)/steps.length;
+      yAxis(svg,y,lo,hi,pl,W,v=>m(v));
+      run=0;steps.forEach(([l,v,t],k)=>{const x=pl+k*bw+bw*.18,w=bw*.64;let y0,y1,c;
+        if(t==='t'){y0=y(lo);y1=y(v);run=v;c='var(--acc)'}else{y0=y(run);y1=y(run+v);run+=v;c=v>=0?'var(--pos)':'var(--neg)'}
+        const r=S('rect',{x,y:Math.min(y0,y1),width:w,height:Math.max(2,Math.abs(y0-y1)),rx:4,fill:c});r.dataset.tip=`<b>${l}</b><br>${t==='t'?'EBITDA EGP '+m(v):'Impact on EBITDA '+sm(v)}m`;svg.append(r);
+        if(k<steps.length-1)svg.append(S('line',{x1:x+w,x2:x+bw,y1:y(run),y2:y(run),stroke:'var(--mute)','stroke-dasharray':'2 3'}));
+        if(bw>44)svg.append(S('text',{x:x+w/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',style:'fill:var(--ink);font-weight:700;font-size:11.5px'},t==='t'?m(v):sm(v)));
+        svg.append(S('text',{x:x+w/2,y:H-6,'text-anchor':'middle',style:bw<56?'font-size:10.5px':''},l));
+      });
+    });
+    const costs=rows.slice(1).sort((p,q)=>Math.abs(q.v)-Math.abs(p.v)),wc=costs[0];
+    const depV=DEP.map(d=>({n:d.n,v:pick(d.act,i)-pick(d.bud,i)})).sort((p,q)=>q.v-p.v);
+    const C=[
+      `Revenue of EGP ${m(ra)}m was ${spc(ra/rb-1)} against budget (${sm(ra-rb)}m). ${depV[0].n} contributed most (${sm(depV[0].v)}m); ${depV[depV.length-1].n.toLowerCase()} was the largest shortfall (${sm(depV[depV.length-1].v)}m).`,
+      `The biggest cost variance was ${wc.n.toLowerCase()}: EGP ${m(Math.abs(wc.v))}m ${wc.fav?'below':'above'} budget${wc.n.startsWith('Medical')?', running at '+pc(wc.A/ra)+' of revenue against a budgeted '+pc(wc.B/rb)+'. Cath lab and oncology volume use more consumables per case, so this is partly a mix effect':wc.n==='Staff costs'?', driven by overtime and locum cover from the second half of the year':''}.`,
+      `EBITDA closed at EGP ${m(ea)}m, ${sm(ea-eb)}m against budget, a margin of ${pc(ea/ra)} vs ${pc(eb/rb)} budgeted.`,
+      `On current run-rate the year lands at EGP ${m(sum(ACT))}m revenue, ${spc(sum(ACT)/sum(BUD)-1)} against budget, assuming December follows its usual seasonal peak.`
+    ];
+    $('d3c').innerHTML=C.map(c=>`<li style="margin-bottom:6px">${c}</li>`).join('');
+    $('c3t').textContent=`${MON[YTD-1]} close: revenue ${spc(ACT[YTD-1]/BUD[YTD-1]-1)} vs budget, EBITDA ${spc(EB_A[YTD-1]/EB_B[YTD-1]-1)}; the year lands at EGP ${(sum(ACT)/1000).toFixed(2)} bn`;
+  }
+  /* rolling forecast */
+  const HIST=[LY[11],...ACT.slice(0,YTD)],HL=['Dec 25',...MON.slice(0,YTD).map(x=>x+' 26')];
+  const G={down:.09,base:.14,up:.18};
+  const fc=g=>{const out=[ACT[11]*(1+g)/(1.14)];for(let k=0;k<11;k++)out.push(ACT[k]*(1+g));return out};
+  const FL=['Dec 26',...MON.slice(0,11).map(x=>x+' 27')];
+  function drawF(){
+    const F={down:fc(G.down),base:fc(G.base),up:fc(G.up)},s=F[scen];
+    tiles('d3fk',[['Next 12 months, '+scen,m(sum(s)),`${spc(sum(s)/sum(HIST)-1)} vs last 12 months`,'pos'],['Range',m(sum(F.down))+' to '+m(sum(F.up)),'downside to upside'],['Growth assumption',pc(G[scen],0),'on same month last year']]);
+    const svg=$('d3fc'),L=[...HL,...FL];
+    mount(svg,()=>{svg.innerHTML='';const W=svg.clientWidth,H=svg.clientHeight,pl=44,pb=26,pt=10,pr=8;
+      const all=[...HIST,...F.up],lo=Math.min(...HIST)*.85,hi=Math.max(...all)*1.05,n=L.length,x=k=>pl+k*(W-pl-pr)/(n-1),y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+      yAxis(svg,y,lo,hi,pl,W-pr,v=>n0(v));
+      const o=HIST.length-1;
+      svg.append(S('path',{d:'M'+[[o,HIST[o]],...F.up.map((v,k)=>[o+1+k,v])].map(([k,v])=>x(k)+' '+y(v)).join('L')+'L'+[...F.down.map((v,k)=>[o+1+k,v])].reverse().concat([[o,HIST[o]]]).map(([k,v])=>x(k)+' '+y(v)).join('L')+'Z',fill:'var(--accs)'}));
+      svg.append(S('polyline',{points:HIST.map((v,k)=>x(k)+','+y(v)).join(' '),fill:'none',stroke:'var(--ink)','stroke-width':2.2}));
+      svg.append(S('polyline',{points:[[o,HIST[o]],...s.map((v,k)=>[o+1+k,v])].map(([k,v])=>x(k)+','+y(v)).join(' '),fill:'none',stroke:'var(--acc)','stroke-width':2.2,'stroke-dasharray':'6 4'}));
+      svg.append(S('line',{x1:x(o),x2:x(o),y1:pt,y2:H-pb,stroke:'var(--mute)','stroke-dasharray':'3 3'}));
+      svg.append(S('text',{x:x(o)+6,y:pt+12},'Forecast'));
+      L.forEach((l,k)=>{if(k%(W<560?4:2)===0)svg.append(S('text',{x:x(k),y:H-6,'text-anchor':'middle'},l));
+        const r=S('rect',{x:x(k)-(W-pl)/(n-1)/2,y:pt,width:(W-pl)/(n-1),height:H-pt-pb,fill:'transparent'});
+        r.dataset.tip=k<=o?`<b>${l}</b><br>Actual ${m(HIST[k])}`:`<b>${l} forecast</b><br>Upside ${m(F.up[k-o-1])}<br>Base ${m(F.base[k-o-1])}<br>Downside ${m(F.down[k-o-1])}`;svg.append(r)});
+    });
+  }
+  sel.addEventListener('change',draw);
+  tabs('d3v','v',v=>{view=v;draw()});
+  tabs('d3f','s',s=>{scen=s;drawF()});
+  draw();drawF();
+})();
+
+/* ================= CASE 4: revenue cycle ================= */
+(function(){
+  const credit=ytd(ACT)*(1-.24);
+  const P=[['Insurer A',.23,62,.118,.55,[.46,.27,.14,.09,.04]],['Insurer B',.19,71,.094,.60,[.42,.27,.15,.10,.06]],['Insurer C',.14,94,.152,.42,[.31,.24,.18,.16,.11]],['Corporate',.13,48,.085,.58,[.55,.26,.11,.06,.02]],['Government',.07,128,.067,.50,[.22,.18,.16,.22,.22]]];
+  const cs=sum(P.map(p=>p[1]));
+  const ann=credit/sum(WGT.slice(0,YTD));
+  const R=P.map(([n,s,dso,dr,rr,ag])=>{const billed=credit*s/cs,ar=ann*s/cs/365*dso,den=billed*dr,rec=den*rr;return {n,billed,dso,dr,ar,ag,den,rec,lost:den-rec}});
+  const AR=sum(R.map(r=>r.ar)),DEN=sum(R.map(r=>r.den)),LOST=sum(R.map(r=>r.lost)),REC=sum(R.map(r=>r.rec));
+  const DSO=AR/(ann/365),o90=sum(R.map(r=>r.ar*(r.ag[3]+r.ag[4])))/AR;
+  tiles('d4k',[['Claims billed',m(credit),'year to date'],['First-pass denial rate',pc(DEN/credit),`EGP ${m(DEN)}m denied`,'neg'],['Revenue lost',m(LOST),`${pc(LOST/credit)} of billed after appeals`,'neg'],['DSO',Math.round(DSO)+' days',`${pc(o90,0)} of AR over 90 days`,'neg'],['Receivables',m(AR),'outstanding at Nov 30']]);
+  /* funnel */
+  const FN=[['Claims billed',credit,'var(--acc)'],['Denied on first submission',DEN,'var(--neg)'],['Recovered on appeal',REC,'var(--pos)'],['Written off (leakage)',LOST,'var(--neg)'],['Retained revenue',credit-LOST,'var(--acc)']];
+  $('d4f').innerHTML=FN.map(([l,v,c],i)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 5em;gap:10px;align-items:center;padding:8px 0;${i?'border-top:1px solid var(--line)':''}"><div><div style="font-size:13.5px;margin-bottom:6px">${l}</div><div style="height:12px;border-radius:99px;background:var(--soft)"><div style="height:100%;border-radius:99px;background:${c};width:${Math.max(1.5,v/credit*100)}%" data-tip="<b>${l}</b><br>EGP ${m(v)}m, ${pc(v/credit)} of billed"></div></div></div><b style="text-align:right">${m(v)}</b></div>`).join('');
+  /* aging */
+  const BK=['0 to 30','31 to 60','61 to 90','91 to 180','Over 180'],BC=['light-dark(#c9dbf7,#1f3a6b)','light-dark(#93b7ee,#2a55a0)','light-dark(#5d92e4,#3b72cf)','light-dark(#2f6bd0,#6c9af0)','light-dark(#1b4a9a,#a9c6ff)'];
+  const mxA=Math.max(...R.map(r=>r.ar));
+  $('d4a').innerHTML=[...R].sort((a,b)=>b.ar-a.ar).map(r=>`<div style="display:grid;grid-template-columns:7em minmax(0,1fr) 4em;gap:10px;align-items:center;padding:8px 0;font-size:13.5px"><span>${r.n}<br><small class="mute">DSO ${r.dso} days</small></span><div style="display:flex;gap:2px;height:22px;width:${r.ar/mxA*100}%">${r.ag.map((s,k)=>`<span style="flex:${s};background:${BC[k]};border-radius:${k===0?'4px 0 0 4px':k===4?'0 4px 4px 0':'0'}" data-tip="<b>${r.n}, ${BK[k]} days</b><br>EGP ${m(r.ar*s)}m, ${pc(s,0)} of its AR"></span>`).join('')}</div><b style="text-align:right">${m(r.ar)}</b></div>`).join('');
+  $('d4al').innerHTML=BK.map((b,k)=>`<span><i style="background:${BC[k]}"></i>${b} days</span>`).join('');
+  /* denial trend */
+  const DR0=MON.slice(0,YTD).map((_,i)=>(i<6?.128:.128-(i-5)*.006)+nz(.004)),dW=WGT.slice(0,YTD),dm=sum(DR0.map((v,i)=>v*dW[i]))/sum(dW),DR=DR0.map(v=>v*(DEN/credit)/dm);
+  const svg=$('d4d');
+  mount(svg,()=>{svg.innerHTML='';const W=svg.clientWidth,H=svg.clientHeight,pl=44,pb=26,pt=12,pr=10,lo=.05,hi=.15;
+    const x=k=>pl+k*(W-pl-pr)/(YTD-1),y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+    yAxis(svg,y,lo,hi,pl,W-pr,v=>pc(v,0));
+    svg.append(S('text',{x:W-pr,y:y(DEN/credit)-6,'text-anchor':'end'},'Year-to-date average '+pc(DEN/credit)));svg.append(S('line',{x1:pl,x2:W-pr,y1:y(DEN/credit),y2:y(DEN/credit),stroke:'var(--mute)','stroke-dasharray':'2 4'}));
+    svg.append(S('line',{x1:x(5.5),x2:x(5.5),y1:pt,y2:H-pb,stroke:'var(--mute)','stroke-dasharray':'3 3'}));
+    svg.append(S('text',{x:x(5.5)+6,y:pt+12},'Pre-auth checklist starts'));
+    svg.append(S('polyline',{points:DR.map((v,k)=>x(k)+','+y(v)).join(' '),fill:'none',stroke:'var(--acc)','stroke-width':2.2,'stroke-linejoin':'round'}));
+    DR.forEach((v,k)=>{svg.append(S('circle',{cx:x(k),cy:y(v),r:4,fill:'var(--acc)',stroke:'var(--card)','stroke-width':2}));
+      if(W>480||k%2===0)svg.append(S('text',{x:x(k),y:H-6,'text-anchor':'middle'},MON[k]));
+      const r=S('rect',{x:x(k)-(W-pl)/YTD/2,y:pt,width:(W-pl)/YTD,height:H-pt-pb,fill:'transparent'});r.dataset.tip=`<b>${MON[k]} 2026</b><br>Denial rate ${pc(v)}`;svg.append(r)});
+  });
+  /* root causes */
+  const WHY=[['Missing pre-authorization',.36,'Admissions'],['Coding and documentation',.24,'Medical coding'],['Eligibility not verified',.17,'Registration'],['Medical necessity',.15,'Case management'],['Duplicate or late claim',.08,'Billing']];
+  $('d4r').innerHTML=WHY.map(([n,s,o],i)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 4em;gap:10px;align-items:center;padding:7px 0"><div><div style="font-size:13.5px;margin-bottom:5px">${n} <small class="mute">&nbsp; Owner: ${o}</small></div><div style="height:10px;border-radius:99px;background:var(--soft)"><div style="height:100%;border-radius:99px;background:${i===0?'var(--neg)':'var(--acc)'};width:${s/WHY[0][1]*100}%" data-tip="<b>${n}</b><br>EGP ${m(DEN*s)}m, ${pc(s,0)} of denials<br>Owner: ${o}"></div></div></div><b style="text-align:right">${m(DEN*s)}</b></div>`).join('');
+  /* DSO slider */
+  const sl=$('d4s');sl.value=Math.round(DSO)-12;
+  const upd=()=>{const t=+sl.value,c=(DSO-t)*ann/365;$('d4o').textContent=t+' days';$('d4sr').innerHTML=c>=0?`Bringing DSO from ${Math.round(DSO)} to ${t} days releases <b>EGP ${m(c)}m</b> of cash.`:`At ${t} days, EGP ${m(-c)}m more cash would be tied up in receivables.`};
+  sl.addEventListener('input',upd);upd();
+  const C=R.reduce((a,b)=>b.lost>a.lost?b:a);
+  $('c4t').textContent=`EGP ${m(LOST)}m of billed revenue was lost to denials this year; pre-authorization is the biggest fixable cause`;
+  $('d4i').innerHTML=`<b>${pc(DEN/credit)} of claim value is denied first time and only ${pc(REC/DEN,0)} of that is won back.</b> Missing pre-authorization is ${pc(WHY[0][1],0)} of denials and sits with admissions, which is why the denial rate fell after the July checklist. ${C.n} loses the most (EGP ${m(C.lost)}m) and, with government, holds most of the receivables over 90 days.`;
+})();
+
+/* ================= CASE 5: financial statements ================= */
+(function(){
+  const acc=v=>Math.abs(v)<.05?'0.0':v<0?'('+m(-v)+')':m(v);
+  const R26=sum(ACT),R25=sum(LY);
+  const P26={rev:R26,sup:sum(SUP_A),fee:sum(FEE_A),stf:sum(STF_A),opx:sum(OPX_A)};
+  const P25={rev:R25,sup:R25*.238,fee:R25*.172,stf:P26.stf/1.13,opx:P26.opx/1.15};
+  [P26,P25].forEach(p=>{p.gp=p.rev-p.sup-p.fee;p.ebitda=p.gp-p.stf-p.opx});
+  const B25={cash:180,ar:R25*.76/365*69,inv:P25.sup/365*41,ppe:1450,ap:P25.sup/365*70,debt:420};
+  B25.eq=B25.cash+B25.ar+B25.inv+B25.ppe-B25.ap-B25.debt;
+  const fin=(p,da,debt)=>{p.da=da;p.ebit=p.ebitda-p.da;p.int=.17*debt;p.tax=Math.max(0,(p.ebit-p.int)*.225);p.ni=p.ebit-p.int-p.tax};
+  fin(P25,118,460);fin(P26,.09*B25.ppe,B25.debt);
+  const B26={ar:RC.AR,inv:P26.sup/365*38,ap:P26.sup/365*75};
+  const capex=R26*.075,repay=60,div=P26.ni*.3;
+  const dAR=B26.ar-B25.ar,dInv=B26.inv-B25.inv,dAP=B26.ap-B25.ap;
+  const cfo=P26.ni+P26.da-dAR-dInv+dAP,fcf=cfo-capex;
+  B26.cash=B25.cash+cfo-capex-repay-div;B26.ppe=B25.ppe+capex-P26.da;B26.debt=B25.debt-repay;B26.eq=B25.eq+P26.ni-div;
+  const TA=b=>b.cash+b.ar+b.inv+b.ppe,TL=b=>b.ap+b.debt+b.eq;
+  const days=(p,b)=>({dso:b.ar/(p.rev*.76/365),dio:b.inv/(p.sup/365),dpo:b.ap/(p.sup/365)});
+  const W25=days(P25,B25),W26={dso:RC.DSO,dio:B26.inv/(P26.sup/365),dpo:B26.ap/(P26.sup/365)};
+  const ccc=w=>w.dso+w.dio-w.dpo;
+  tiles('d5k',[['Revenue',m(R26),`${spc(R26/R25-1)} vs 2025`,'pos'],['EBITDA',m(P26.ebitda),`${pc(P26.ebitda/R26)} margin, ${spp(P26.ebitda/R26-P25.ebitda/R25)}`,cls(P26.ebitda/R26-P25.ebitda/R25)],['Net income',m(P26.ni),`${spc(P26.ni/P25.ni-1)} vs 2025`,cls(P26.ni-P25.ni)],['Free cash flow',m(fcf),`${pc(fcf/P26.ebitda,0)} of EBITDA`],['Cash conversion cycle',Math.round(ccc(W26))+' days',`${Math.round(ccc(W26)-ccc(W25))>=0?'+':'−'}${Math.abs(Math.round(ccc(W26)-ccc(W25)))} days vs 2025`,ccc(W26)>ccc(W25)?'neg':'pos']]);
+  const L=[['Revenue','rev',1],['Medical supplies and drugs','sup',-1],['Physician fees','fee',-1],['Gross profit','gp',1,1],['Staff costs','stf',-1],['Other operating costs','opx',-1],['EBITDA','ebitda',1,1],['Depreciation','da',-1],['Interest','int',-1],['Tax','tax',-1],['Net income','ni',1,1]];
+  $('d5pl').innerHTML='<thead><tr><th>EGP m</th><th>2025</th><th>2026</th><th>% rev</th><th>Growth</th></tr></thead><tbody>'+
+    L.map(([n,k,sg,b])=>{const g=P26[k]/P25[k]-1,good=sg>0?g>=0:g<=R26/R25-1;return `<tr${b?' style="font-weight:700"':''}><td>${n}</td><td>${acc(sg*P25[k])}</td><td>${acc(sg*P26[k])}</td><td>${pc(P26[k]/R26)}</td><td class="${b?cls(g):''}">${spc(g)}</td></tr>`}).join('')+'</tbody>';
+  const BR=[['Cash','cash'],['Receivables','ar'],['Inventory','inv'],['PP&amp;E, net','ppe'],['Total assets',TA,1],['Payables','ap'],['Debt','debt'],['Equity','eq'],['Liabilities and equity',TL,1]];
+  const g=(b,k)=>typeof k==='function'?k(b):b[k];
+  $('d5bs').innerHTML='<thead><tr><th>EGP m</th><th>2025</th><th>2026</th><th>Change</th></tr></thead><tbody>'+
+    BR.map(([n,k,b])=>`<tr${b?' style="font-weight:700"':''}><td>${n}</td><td>${m(g(B25,k))}</td><td>${m(g(B26,k))}</td><td>${sm(g(B26,k)-g(B25,k))}</td></tr>`).join('')+
+    `<tr><td>Balance check</td><td class="pos">${acc(TA(B25)-TL(B25))}</td><td class="pos">${acc(TA(B26)-TL(B26))}</td><td></td></tr></tbody>`;
+  const CF=[['Net income',P26.ni],['Depreciation',P26.da],['Increase in receivables',-dAR],['Increase in inventory',-dInv],['Increase in payables',dAP],['Operating cash flow',cfo,1],['Capex',-capex],['Free cash flow',fcf,1],['Debt repaid',-repay],['Dividends',-div],['Change in cash',B26.cash-B25.cash,1],['Closing cash',B26.cash,1]];
+  $('d5cf').innerHTML='<tbody>'+CF.map(([n,v,b])=>`<tr${b?' style="font-weight:700"':''}><td>${n}</td><td>${acc(v)}</td></tr>`).join('')+'</tbody>';
+  const WR=[['DSO','dso',1],['DIO','dio',1],['DPO','dpo',-1]];
+  $('d5wc').innerHTML='<thead><tr><th>Days</th><th>2025</th><th>2026</th><th>Change</th></tr></thead><tbody>'+
+    WR.map(([n,k,dir])=>{const d=W26[k]-W25[k];return `<tr><td>${n}</td><td>${Math.round(W25[k])}</td><td>${Math.round(W26[k])}</td><td class="${d*dir>0?'neg':'pos'}">${d>=0?'+':'−'}${Math.abs(Math.round(d))}</td></tr>`}).join('')+
+    `<tr style="font-weight:700"><td>Cash conversion cycle</td><td>${Math.round(ccc(W25))}</td><td>${Math.round(ccc(W26))}</td><td class="${ccc(W26)>ccc(W25)?'neg':'pos'}">${ccc(W26)>=ccc(W25)?'+':'−'}${Math.abs(Math.round(ccc(W26)-ccc(W25)))}</td></tr></tbody>`;
+  const MA=MON.map((_,i)=>EB_A[i]/ACT[i]),MB=MON.map((_,i)=>EB_B[i]/BUD[i]);
+  const svg=$('d5m');
+  mount(svg,()=>{svg.innerHTML='';const W=svg.clientWidth,H=svg.clientHeight,pl=44,pb=26,pt=12,pr=10;
+    const lo=Math.floor(Math.min(...MA,...MB)*50)/50-.01,hi=Math.ceil(Math.max(...MA,...MB)*50)/50+.01;
+    const x=k=>pl+k*(W-pl-pr)/11,y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+    yAxis(svg,y,lo,hi,pl,W-pr,v=>pc(v,0));
+    svg.append(S('polyline',{points:MB.map((v,k)=>x(k)+','+y(v)).join(' '),fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'5 4'}));
+    svg.append(S('polyline',{points:MA.slice(0,YTD).map((v,k)=>x(k)+','+y(v)).join(' '),fill:'none',stroke:'var(--acc)','stroke-width':2.4,'stroke-linejoin':'round'}));
+    svg.append(S('polyline',{points:[YTD-1,YTD].map(k=>x(k)+','+y(MA[k])).join(' '),fill:'none',stroke:'var(--acc)','stroke-width':2.4,'stroke-dasharray':'3 4'}));
+    MA.forEach((v,k)=>{svg.append(S('circle',{cx:x(k),cy:y(v),r:4,fill:k<YTD?'var(--acc)':'var(--card)',stroke:k<YTD?'var(--card)':'var(--acc)','stroke-width':2}));
+      if(W>480||k%2===0)svg.append(S('text',{x:x(k),y:H-6,'text-anchor':'middle'},MON[k]));
+      const r=S('rect',{x:x(k)-(W-pl)/24,y:pt,width:(W-pl)/12,height:H-pt-pb,fill:'transparent'});r.dataset.tip=`<b>${MON[k]} 2026${k<YTD?'':' forecast'}</b><br>EBITDA margin ${pc(v)}<br>Budget ${pc(MB[k])}`;svg.append(r)});
+  });
+  const eg=P26.ebitda/P25.ebitda-1,rg=R26/R25-1;
+  $('c5t').textContent=`EBITDA grew ${pc(eg,0)} on revenue up ${pc(rg,0)}, but slower collections held back EGP ${m(dAR)}m of cash`;
+  $('d5i').innerHTML=`<b>Profit grew faster than revenue: EBITDA ${spc(eg)} against revenue ${spc(rg)}, as staff and overhead costs grew more slowly than income.</b> Cash did not keep pace. Receivables rose EGP ${m(dAR)}m as DSO moved from ${Math.round(W25.dso)} to ${Math.round(W26.dso)} days, absorbing ${pc(dAR/(P26.ni+P26.da),0)} of the year's cash earnings. Longer supplier terms (DPO ${Math.round(W25.dpo)} to ${Math.round(W26.dpo)} days) make the cash conversion cycle look better, but they hide the collections problem, which links straight to the denials and aging in the revenue cycle tab.`;
+})();
+
+/* case study tabs */
+(function(){
+  const bs=[...$('ctabs').querySelectorAll('button')];
+  const show=id=>{document.querySelectorAll('article.case').forEach(a=>a.hidden=a.id!==id);bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.c===id));document.querySelectorAll('#'+id+' svg.ch').forEach(sv=>sv._draw&&sv._draw())};
+  bs.forEach((b,i)=>{b.addEventListener('click',()=>show(b.dataset.c));b.addEventListener('keydown',e=>{const k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){const n=bs[(i+k+bs.length)%bs.length];n.focus();n.click()}})});
+})();
+
+$('yr').textContent=new Date().getFullYear();
 }
-const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-Chart.defaults.color='#94a3b8';Chart.defaults.borderColor='rgba(0,0,0,.04)';Chart.defaults.font.family='DM Sans';
-
-const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'];
-
-function initTab(n){
-  if(n===0){
-    const rev=[5050,4880,5200,5180,5320,5450,5600,5430,5680];
-    const tgt=[4900,4750,5050,5050,5180,5300,5450,5300,5500];
-    const py=[4520,4380,4620,4640,4750,4880,4980,4830,5050];
-    new Chart(document.getElementById('c_rev'),{type:'line',data:{labels:months,datasets:[
-      {label:'Actual',data:rev,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.08)',fill:true,tension:.4,pointRadius:5,pointHoverRadius:8,borderWidth:2.5},
-      {label:'Target',data:tgt,borderColor:'#dc2626',borderDash:[6,4],tension:.4,pointRadius:3,borderWidth:2,backgroundColor:'transparent'},
-      {label:'Prior Year',data:py,borderColor:'#94a3b8',tension:.4,pointRadius:3,borderWidth:1.5,backgroundColor:'transparent'}
-    ]},options:chartOpts('$',true)});
-    new Chart(document.getElementById('c_donut'),{type:'doughnut',data:{labels:['Direct Sales','Partner','Online','Inbound'],datasets:[{data:[42,28,18,12],backgroundColor:['#2563eb','#0891b2','#7c3aed','#d97706'],borderWidth:0,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:8,font:{size:10}}},tooltip:{callbacks:{label:c=>c.label+': '+c.parsed+'%'}}}}});
-  }
-  if(n===1){
-    new Chart(document.getElementById('c_waterfall'),{type:'bar',data:{labels:['Prior Year','Price','Utilization','Volume','Mix','Current Year'],datasets:[{label:'Revenue',data:[23149,3783,3105,461,-175,30323],backgroundColor:['#94a3b8','#059669','#2563eb','#7c3aed','#dc2626','#0f172a'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(c.parsed.y>=0?'+':'')+'$'+c.parsed.y.toLocaleString()+'K'}}},scales:{y:{ticks:{callback:v=>'$'+(v/1e3).toFixed(0)+'K',font:{size:10}},grid:{color:'rgba(0,0,0,.03)'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
-    new Chart(document.getElementById('c_drivermix'),{type:'doughnut',data:{labels:['Price','Utilization','Volume','Mix'],datasets:[{data:[53,43,6,-2],backgroundColor:['#059669','#2563eb','#7c3aed','#dc2626'],borderWidth:0,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:8,font:{size:10}}}}}});
-  }
-  if(n===2){
-    new Chart(document.getElementById('c_margins'),{type:'line',data:{labels:months,datasets:[
-      {label:'Gross Margin',data:[41.2,41.5,42.0,42.3,42.6,42.8,43.0,42.9,42.8],borderColor:'#059669',backgroundColor:'rgba(5,150,105,.08)',fill:true,tension:.4,borderWidth:2.5},
-      {label:'EBITDA Margin',data:[21.5,21.8,22.4,22.6,22.9,23.2,23.4,23.5,23.4],borderColor:'#2563eb',tension:.4,borderWidth:2,backgroundColor:'transparent'},
-      {label:'Net Margin',data:[12.0,12.2,12.5,12.6,12.7,12.8,12.9,13.0,12.9],borderColor:'#7c3aed',tension:.4,borderWidth:2,backgroundColor:'transparent'}
-    ]},options:chartOpts('%')});
-  }
-  if(n===4){
-    const dso=[56,55,54,53,53,52,52,52,52];const dpo=[62,63,64,65,66,67,67,68,68];const dio=[44,43,43,42,42,41,41,41,41];const ccc=dso.map((d,i)=>d-dpo[i]+dio[i]);
-    new Chart(document.getElementById('c_ccc'),{type:'line',data:{labels:months,datasets:[
-      {label:'DSO',data:dso,borderColor:'#dc2626',tension:.3,borderWidth:2,backgroundColor:'transparent'},
-      {label:'DPO',data:dpo,borderColor:'#059669',tension:.3,borderWidth:2,backgroundColor:'transparent'},
-      {label:'DIO',data:dio,borderColor:'#d97706',tension:.3,borderWidth:2,backgroundColor:'transparent'},
-      {label:'CCC',data:ccc,borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,.1)',fill:true,tension:.3,borderWidth:3}
-    ]},options:chartOpts(' days')});
-    new Chart(document.getElementById('c_aging'),{type:'bar',data:{labels:['Current','1-30','31-60','61-90','>90'],datasets:[{label:'AR Aging',data:[5240,2180,840,280,100],backgroundColor:['#059669','#2563eb','#d97706','#dc2626','#7c3aed'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.y+'K'}}},scales:{y:{ticks:{callback:v=>'$'+v+'K',font:{size:10}},grid:{color:'rgba(0,0,0,.03)'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
-  }
-  if(n===5){
-    new Chart(document.getElementById('c_spec'),{type:'bar',data:{labels:['Cardiology','Internal Med','Orthopedics','Others','Oncology','Neurology'],datasets:[
-      {label:'Revenue',data:[5840,4680,3920,5500,3420,2840],backgroundColor:'#2563eb',borderRadius:6},
-      {label:'Cost',data:[3520,3400,2450,3950,2290,1840],backgroundColor:'#cbd5e1',borderRadius:6}
-    ]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{position:'top',labels:{usePointStyle:true,padding:14,font:{size:11}}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: $${c.parsed.x}K`}}},scales:{x:{ticks:{callback:v=>'$'+v+'K',font:{size:10}},grid:{color:'rgba(0,0,0,.03)'}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
-    new Chart(document.getElementById('c_revpt'),{type:'bar',data:{labels:['Dr. F. Nabil','Dr. M. Ibrahim','Dr. N. Farag','Dr. A. Hassan','Dr. R. Youssef'],datasets:[{label:'Revenue/Patient',data:[1750,1280,1620,1145,1034],backgroundColor:['#7c3aed','#2563eb','#0891b2','#059669','#d97706'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toLocaleString()}}},scales:{y:{ticks:{callback:v=>'$'+v,font:{size:10}},grid:{color:'rgba(0,0,0,.03)'}},x:{grid:{display:false},ticks:{font:{size:9}}}}}});
-  }
-  if(n===6){
-    const bud=[4900,4750,5050,5050,5180,5300,5450,5300,5500];
-    const act=[5050,4680,5200,5180,5320,5450,5600,5430,5680];
-    new Chart(document.getElementById('c_bva'),{type:'bar',data:{labels:months,datasets:[
-      {label:'Budget',data:bud,backgroundColor:'rgba(148,163,184,.5)',borderRadius:4},
-      {label:'Actual',data:act,backgroundColor:'#2563eb',borderRadius:4}
-    ]},options:chartOpts('$')});
-  }
-  if(n===7){
-    const all=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const hist=[5050,4880,5200,5180,5320,5450,5600,5430,5680,null,null,null];
-    const fc=[null,null,null,null,null,null,null,null,5680,5800,5950,6100];
-    const hi=[null,null,null,null,null,null,null,null,5680,6020,6300,6520];
-    const lo=[null,null,null,null,null,null,null,null,5680,5580,5650,5720];
-    new Chart(document.getElementById('c_forecast'),{type:'line',data:{labels:all,datasets:[
-      {label:'Actual',data:hist,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.08)',fill:true,tension:.4,borderWidth:2.5,pointRadius:4},
-      {label:'Forecast',data:fc,borderColor:'#d97706',borderDash:[5,3],tension:.4,borderWidth:2,pointRadius:4,pointStyle:'triangle',backgroundColor:'transparent'},
-      {label:'Upper',data:hi,borderColor:'transparent',backgroundColor:'rgba(217,119,6,.08)',fill:'+1',tension:.4,pointRadius:0},
-      {label:'Lower',data:lo,borderColor:'transparent',backgroundColor:'rgba(217,119,6,.08)',fill:'-1',tension:.4,pointRadius:0}
-    ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{usePointStyle:true,padding:14,font:{size:11},filter:i=>i.text!=='Upper'&&i.text!=='Lower'}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: $${(c.parsed.y/1e3).toFixed(2)}M`}}},scales:{y:{ticks:{callback:v=>'$'+(v/1e3).toFixed(1)+'M',font:{size:10}},grid:{color:'rgba(0,0,0,.03)'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
-  }
-}
-
-function chartOpts(unit,M){
-  return {responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{usePointStyle:true,padding:14,font:{size:11}}},tooltip:{callbacks:{label:c=>{
-    if(unit==='$')return `${c.dataset.label}: $${(c.parsed.y/1e3).toFixed(2)}M`;
-    if(unit==='%')return `${c.dataset.label}: ${c.parsed.y}%`;
-    return `${c.dataset.label}: ${c.parsed.y}${unit}`;
-  }}}},scales:{y:{ticks:{callback:v=>{
-    if(unit==='$')return '$'+(v/1e3).toFixed(1)+'M';
-    if(unit==='%')return v+'%';
-    return v+unit;
-  },font:{size:10}},grid:{color:'rgba(0,0,0,.03)'}},x:{grid:{display:false},ticks:{font:{size:10}}}}};
-}
-
-initTab(0);
 </script>
 </body>
 </html>
